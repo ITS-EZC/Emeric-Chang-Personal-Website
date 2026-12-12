@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Emeric Z. Chang — Lines of Inquiry</title>
+<meta name="description" content="Emeric Z. Chang — Political Science & Computer Science at Columbia. A portfolio drawn as a Manhattan transit map.">
+<link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-32x32.png">
+<link rel="apple-touch-icon" href="./images/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --water:#060D1A; --land:#0D1627; --mhtn:#121D33; --shore:#22314F; --park:#10291C; --parkline:#1C4A30;
+  --grid:rgba(160,185,230,.07); --grid2:rgba(160,185,230,.16); --bway:rgba(160,185,230,.22);
+  --ink:#E8EDF6; --dim:#93A0B8; --faint:#56627A; --hood:#4C5A75; --waterlbl:#3C6297;
+  --panel:rgba(13,20,36,.86); --panel-solid:#0D1424; --line:#1E2A42; --halo:#0B1322;
+  --stopfill:#0B1322; --capsule:#F2F5FA; --accent:#F5B53D;
+  --L:#EF4B3F; --P:#F5B53D; --T:#3D8BFF; --W:#2FB57A; --S:#A3AEC2;
+  --glow:.28;
+}
+body.day{
+  --water:#C9D8DF; --land:#E9E2D2; --mhtn:#F6F1E6; --shore:#B9B09C; --park:#D5E3C7; --parkline:#A9C497;
+  --grid:rgba(60,50,30,.06); --grid2:rgba(60,50,30,.14); --bway:rgba(60,50,30,.22);
+  --ink:#1B2030; --dim:#585E6E; --faint:#8C8676; --hood:#9A927F; --waterlbl:#5F7F92;
+  --panel:rgba(250,247,240,.9); --panel-solid:#FAF7F0; --line:#DDD4C2; --halo:#F6F1E6;
+  --stopfill:#FFFFFF; --capsule:#1B2030; --accent:#B07A12;
+  --L:#D43A2F; --P:#D99A1E; --T:#2B6FDB; --W:#1F9463; --S:#8D95A3;
+  --glow:.0;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--water);color:var(--ink);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+a{color:var(--T)}
+.mono{font-family:'JetBrains Mono',ui-monospace,monospace}
+#map{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab;transition:background .5s}
+#map.dragging{cursor:grabbing}
+#map *{transition:fill .5s,stroke .5s}
+.land{fill:var(--land);stroke:var(--shore);stroke-width:1;vector-effect:non-scaling-stroke}
+.mhtn{fill:var(--mhtn)}
+.gridl{stroke:var(--grid);stroke-width:1;vector-effect:non-scaling-stroke}
+.gridl.m{stroke:var(--grid2)}
+.bway{fill:none;stroke:var(--bway);stroke-width:2;vector-effect:non-scaling-stroke}
+.park{fill:var(--park);stroke:var(--parkline);stroke-width:1;vector-effect:non-scaling-stroke}
+.route{fill:none;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;transition:opacity .35s,stroke .5s}
+.route.glow{opacity:var(--glow)}
+.route.dim{opacity:.13}.route.glow.dim{opacity:0}
+.lbl{pointer-events:none;paint-order:stroke;stroke:var(--halo);stroke-width:4px;stroke-linejoin:round}
+.hood{font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;fill:var(--hood);font-weight:600}
+.boro{font-size:12px;letter-spacing:.42em;fill:var(--faint);font-weight:700}
+.water{font-size:12px;font-style:italic;fill:var(--waterlbl);letter-spacing:.08em;stroke:var(--water)}
+.parklbl{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;fill:#5FA97A;stroke:var(--park)}
+.st{cursor:pointer;outline:none}
+.st .nm{font-size:13px;font-weight:600;fill:var(--ink)}
+.st .sb{font-size:10px;fill:var(--dim);font-family:'JetBrains Mono',monospace}
+.st .hit{fill:transparent}
+.st:hover .nm,.st:focus-visible .nm{fill:var(--accent)}
+.st:focus-visible .ring{stroke:var(--accent);stroke-width:2;stroke-dasharray:3 3}
+.st.dim{opacity:.22}
+.st.sel .pulse{animation:pulse 1.8s ease-out infinite}
+.pulse{fill:none;stroke:var(--ink);stroke-width:2;opacity:0}
+@keyframes pulse{0%{r:8;opacity:.8}100%{r:30;opacity:0}}
+.nosub .sb{display:none}
+.train{transition:opacity .35s}
+.train.dim{opacity:.1}
+
+/* chrome */
+.top{position:fixed;left:0;right:0;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px;background:linear-gradient(var(--panel-solid),transparent);pointer-events:none}
+.top>*{pointer-events:auto}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.02em;background:none;border:0;padding:0;cursor:pointer}
+.brand .bullet{width:36px;height:36px;border-radius:50%;background:var(--ink);color:var(--panel-solid);display:grid;place-items:center;font-weight:800;font-size:12px;transition:transform .2s}
+.brand:active .bullet{transform:scale(.92)}
+.topnav{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.pill{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--line);background:var(--panel);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-size:13px;color:var(--ink);text-decoration:none;cursor:pointer}
+.pill:hover{border-color:var(--dim)}
+.ticker{position:fixed;left:0;right:0;top:64px;z-index:4;height:30px;overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--panel);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.ticker-track{display:flex;gap:48px;white-space:nowrap;font-size:12px;color:var(--dim);line-height:30px;width:max-content;animation:tick 60s linear infinite;padding-left:24px}
+.ticker:hover .ticker-track{animation-play-state:paused}
+@keyframes tick{to{transform:translateX(-50%)}}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px;vertical-align:1px}
+
+.intro{position:fixed;left:18px;top:112px;z-index:4;width:min(380px,calc(100vw - 36px));padding:22px 22px 18px;border-radius:18px;background:var(--panel);border:1px solid var(--line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.kicker{font-size:11px;letter-spacing:.2em;color:var(--accent);text-transform:uppercase}
+.intro h1{margin:10px 0 8px;font-size:34px;line-height:1.02;font-weight:800;letter-spacing:-.02em}
+.intro p{margin:0;font-size:14px;line-height:1.55;color:var(--dim)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.chip{display:inline-flex;align-items:center;gap:7px;min-height:34px;padding:0 11px 0 5px;border-radius:17px;border:1px solid var(--line);background:transparent;cursor:pointer;font-size:12.5px;font-weight:600;transition:opacity .2s,border-color .2s,background .2s}
+.chip[aria-pressed="true"]{border-color:var(--ink);background:rgba(127,127,127,.12)}
+.chips.filtering .chip[aria-pressed="false"]{opacity:.45}
+.bd{width:24px;height:24px;border-radius:50%;display:inline-grid;place-items:center;font-weight:800;font-size:12px;color:#0B1220;flex:none}
+.hint{margin-top:12px;font-size:12px;color:var(--faint)}
+.intro-toggle{display:none}
+
+.panel{position:fixed;right:18px;top:112px;bottom:18px;z-index:6;width:390px;max-width:calc(100vw - 36px);border-radius:18px;background:var(--panel);border:1px solid var(--line);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 24px 60px rgba(0,0,0,.4);transform:translateX(calc(100% + 30px));transition:transform .45s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;overflow:hidden}
+.panel.open{transform:none}
+.panel-head{display:flex;align-items:center;justify-content:space-between;padding:16px 18px 0}
+.close{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:none;cursor:pointer;display:grid;place-items:center}
+.panel-body{padding:10px 22px 22px;overflow-y:auto}
+.panel h2{margin:10px 0 6px;font-size:26px;line-height:1.15;font-weight:800;letter-spacing:-.01em}
+.org{font-size:14.5px;color:var(--ink);opacity:.85;line-height:1.45}
+.meta{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:11px;padding:5px 9px;border-radius:6px;border:1px solid var(--line);color:var(--dim)}
+.panel ul{margin:18px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:10px;font-size:14px;line-height:1.6}
+.panel li::marker{color:var(--faint)}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.links a{display:inline-flex;align-items:center;min-height:42px;padding:0 15px;border-radius:21px;border:1px solid var(--line);text-decoration:none;font-size:13.5px;font-weight:600;color:var(--ink)}
+.links a:hover{border-color:var(--ink)}
+.nav-lines{margin-top:22px;border-top:1px solid var(--line);padding-top:14px;display:flex;flex-direction:column;gap:8px}
+.navrow{display:grid;grid-template-columns:24px 1fr 1fr;gap:8px;align-items:center}
+.navbtn{min-height:40px;border-radius:10px;border:1px solid var(--line);background:none;cursor:pointer;font-size:12px;padding:4px 10px;text-align:left;color:var(--ink);line-height:1.25}
+.navbtn:disabled{opacity:.3;cursor:default}
+.navbtn.next{text-align:right}
+.navbtn small{display:block;font-size:10px;color:var(--faint);font-family:'JetBrains Mono',monospace}
+.fav-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.fav-grid h3{margin:0 0 6px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+.fav-grid div{font-size:13px;line-height:1.55}
+.fav-grid span{color:var(--dim);font-size:11.5px}
+
+.ctrls{position:fixed;right:18px;bottom:18px;z-index:4;display:flex;flex-direction:column;gap:8px;align-items:flex-end;transition:right .45s cubic-bezier(.2,.8,.2,1)}
+body.panel-open .ctrls{right:426px}
+body.panel-open .scalebar{right:488px}
+.zoom{display:flex;flex-direction:column;border-radius:12px;border:1px solid var(--line);background:var(--panel);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);overflow:hidden}
+.zoom button{width:44px;height:44px;border:0;background:none;cursor:pointer;font-size:18px;display:grid;place-items:center}
+.zoom button+button{border-top:1px solid var(--line)}
+.compass{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--panel);display:grid;place-items:center;position:relative}
+.compass svg{transition:transform .5s}
+.scalebar{position:fixed;right:80px;bottom:22px;transition:right .45s cubic-bezier(.2,.8,.2,1);z-index:3;font-size:11px;color:var(--dim);text-align:right}
+.scalebar .bar{height:6px;border:1.5px solid var(--dim);border-top:0;margin-top:4px;transition:width .2s}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,120px);z-index:9;padding:12px 18px;border-radius:12px;background:var(--panel-solid);border:1px solid var(--accent);font-size:13px;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.toast.show{transform:translate(-50%,0)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+@media (max-width:760px){
+  .top{padding:10px 12px}
+  .brand .title{display:none}
+  .pill .lbl-full{display:none}
+  .ticker{top:58px}
+  .intro{top:96px;left:10px;width:calc(100vw - 20px);padding:10px 12px;border-radius:14px}
+  .intro .kicker{display:none}
+  .intro h1{font-size:19px;margin:0 0 2px}
+  .intro p,.intro .hint{display:none}
+  .intro.expanded p{display:block}
+  .chips{margin-top:8px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-12px;padding-right:12px}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{min-height:32px;font-size:12px;flex:none}
+  .ctrls{right:10px;bottom:14px}
+  body.panel-open .ctrls{right:10px}
+  .panel{left:0;right:0;top:auto;bottom:0;width:100%;max-width:none;height:min(62vh,560px);border-radius:20px 20px 0 0;transform:translateY(105%)}
+  .panel.open{transform:none}
+  .scalebar{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .ticker-track{animation:none}
+  .st.sel .pulse{animation:none}
+  .panel,.toast{transition:none}
+}
+</style>
+</head>
+<body>
+<svg id="map" role="application" aria-label="Interactive transit map of Manhattan. Each station is a part of Emeric's work; use Tab to move between stations and Enter to open one.">
+  <defs>
+    <clipPath id="mclip"><path id="mclipPath"></path></clipPath>
+  </defs>
+  <g id="world"></g>
+  <g id="overlay"></g>
+</svg>
+
+<header class="top">
+  <button class="brand" id="brand" aria-label="Emeric Z. Chang, Lines of Inquiry"><span class="bullet">EZC</span><span class="title">Lines of Inquiry</span></button>
+  <nav class="topnav" aria-label="Site">
+    <button class="pill" id="aboutBtn"><span class="lbl-full">About</span><span aria-hidden="true">ⓘ</span></button>
+    <button class="pill" id="contactBtn">Contact</button>
+    <button class="pill" id="themeBtn" aria-pressed="false"><span id="themeIcon" aria-hidden="true">☾</span><span class="lbl-full" id="themeLbl">Night service</span></button>
+    <a class="pill" href="./index.html"><span class="lbl-full">Classic site</span><span aria-hidden="true">↗</span></a>
+  </nav>
+</header>
+
+<div class="ticker" aria-hidden="true"><div class="ticker-track mono" id="ticker"></div></div>
+
+<section class="intro" id="intro" aria-labelledby="introName">
+  <div class="kicker mono">New York City · Columbia University</div>
+  <h1 id="introName">Emeric Z. Chang</h1>
+  <p>Political Science &amp; Computer Science. Constitutional law, AI governance, legal tech. Every line starts at Columbia, and the interesting stops are where they cross.</p>
+  <div class="chips" id="chips" role="group" aria-label="Show lines"></div>
+  <div class="hint mono">Drag to pan · scroll or pinch to zoom · tap a station</div>
+</section>
+
+<aside class="panel" id="panel" aria-live="polite" aria-label="Station details">
+  <div class="panel-head"><div class="kicker mono" id="pKicker">Now arriving</div><button class="close" id="closeBtn" aria-label="Close station details"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2 L12 12 M12 2 L2 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
+  <div class="panel-body" id="pBody"></div>
+</aside>
+
+<div class="ctrls">
+  <div class="compass" title="True north" aria-hidden="true"><svg id="needle" width="30" height="30" viewBox="-15 -15 30 30"><path d="M12 0 L-5 -5 L-2 0 L-5 5 Z" fill="var(--L)"/><text x="-12" y="4" font-size="9" font-weight="800" fill="var(--dim)" font-family="Inter">N</text></svg></div>
+  <div class="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="zfit" aria-label="Show whole map"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M1 5V1h4M11 1h4v4M15 11v4h-4M5 15H1v-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button></div>
+</div>
+<div class="scalebar mono" aria-hidden="true"><span id="scaleTxt">1 km</span><div class="bar" id="scaleBar"></div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const MAP = /*MAPDATA*/;
+const LINES = {
+  L:{name:'Law', key:'law', color:'--L', blurb:'Law Review, Pre-Law, federal prosecution. Extension to Brooklyn under construction.'},
+  P:{name:'Policy', key:'policy', color:'--P', blurb:'Legislative work and the Policy Institute, down Central Park West to 42nd St.'},
+  T:{name:'Tech', key:'tech', color:'--T', blurb:'Code, AI and the products built with them. Shares 42nd St with Policy.'},
+  W:{name:'Writing', key:'writing', color:'--W', blurb:'Journalism, briefs, essays and fiction, along the Hudson to the Village.'},
+  S:{name:'Off-Duty Shuttle', key:'shuttle', color:'--S', blurb:'Through Central Park: archery, music, books, chess.'}
+};
+const ORDER = {
+  L:['columbia','lawreview','prelaw','usao','contact','lawschool'],
+  P:['columbia','policyinst','senate','nanda','polity'],
+  T:['columbia','alignment','nanda','polity','skills','contact'],
+  W:['columbia','sundial','briefs','essays','fiction'],
+  S:['columbia','archery','lit','music','chess']
+};
+const ST = {
+  columbia:{name:'Columbia University', stop:'116 St · Morningside Heights', lines:'LPTWS', title:'Columbia University', org:'Columbia College · Political Science & Computer Science', tags:['GPA 4.00','Dean’s List','7 campus orgs'], bullets:['The interchange every line starts from: law, policy, tech, writing and the off-duty shuttle.','Policy Institute (Tech Center Director) · AI Alignment Club (Policy Fellow) · Sundial (Staff Editor) · Undergraduate Law Review (Print Editor) · Pre-Law Society · Archery Club (Co-President) · Chinese Student Club (Executive Committee).','Three mottos: Stay Hungry, Stay Foolish · Ite, Inflammate Omnia · Memento Mori Ergo Carpe Diem.']},
+  lawreview:{name:'Law Review', stop:'96 St–Broadway', lines:'L', title:'Undergraduate Law Review', org:'Columbia University', tags:['Print Editor'], bullets:[]},
+  prelaw:{name:'Pre-Law Society', stop:'79 St–Broadway', lines:'L', title:'Pre-Law Society', org:'Columbia University', tags:['Member'], bullets:[]},
+  usao:{name:'USAO–D.C.', stop:'Chambers St', lines:'L', title:'Legal Intern', org:'U.S. Attorney’s Office, D.C. · Special Proceedings Division', tags:['June 2026 – Present','Federal law'], bullets:['Assisted AUSAs in 6 IRAA, CR and IAC cases in Superior and District Court, drafting legal memoranda from prior motions, transcripts and indictments.','Researched federal statutory and constitutional issues (Strickland v. Washington, Missouri v. Frye) for post-conviction litigation.','Reviewed 100+ trial transcripts, pre-sentencing reports, re-entry plans and victim letters to shape case strategy.'], links:[['justice.gov/usao-dc','https://www.justice.gov/usao-dc']]},
+  contact:{name:'Contact', stop:'Brooklyn Bridge–City Hall', lines:'LT', title:'Contact', org:'End of the line. Open to conversation, collaboration and correspondence.', tags:['Terminus'], bullets:[], links:[['Email','mailto:emericchang@gmail.com'],['LinkedIn','https://www.linkedin.com/in/emericzchang'],['GitHub','https://github.com/ITS-EZC'],['Substack','https://substack.com/@emericchang']]},
+  lawschool:{name:'Law School', stop:'Brooklyn Heights · planned', lines:'L', title:'Law School', org:'Future extension, across the Brooklyn Bridge', tags:['Under construction'], bullets:['This stop isn’t open yet. Check back for service updates.']},
+  policyinst:{name:'Policy Institute', stop:'103 St–Central Park W', lines:'P', title:'Columbia Policy Institute', org:'Columbia University', tags:['Tech Center Director'], bullets:[]},
+  senate:{name:'CA State Senate', stop:'81 St–Museum of Natural History', lines:'P', title:'Winter Intern', org:'Office of State Senator Josh Becker · California State Senate', tags:['Feb – May 2026','Legislative'], bullets:['Produced constituent newsletters for SD 13 (1M+ residents), turning legislative updates into accessible summaries.','Supported a town hall on AI and the labor economy, contacting 15+ panelists and securing 5 speakers.','Led public-facing material on 10 underused programs (CalKids, CalFresh, CalWORKS) for low-income communities in San Mateo County.'], links:[['senate.ca.gov','https://www.senate.ca.gov']]},
+  nanda:{name:'NANDAShapers', stop:'42 St–Bryant Park', lines:'PT', title:'Co-Founder / Co-Director — NANDAShapers', org:'MIT Project NANDA · OpenGrowth Ventures · Foundation for Agentic Networks', tags:['June 2025 – Present','Transfer: Policy ⇄ Tech'], bullets:['Coordinate 50+ ambassadors at 30+ institutions, reaching 7,000+ students and builders on AI, policy and youth activism.','Brought AI education to 300+ students at 5+ under-resourced schools in rural Nepal with Project Young Minds and Karkhana Samuha.','Prototyped the NANDAShapers website; manage the website, LinkedIn, Instagram and Discord (100+ members on each).','Received the Horasis Youth Fellowship Award 2025.'], links:[['MIT NANDA','https://www.media.mit.edu/groups/nanda/overview/'],['FAN','https://www.agenticnet.org/']]},
+  polity:{name:'PolityAI', stop:'Grand Central–42 St', lines:'PT', title:'Co-Founder / CTO — PolityAI', org:'Government in Plain English · New York, NY', tags:['June 2026 – Present','Transfer: Policy ⇄ Tech'], bullets:['Built a full-stack civic-tech app (TypeScript, Next.js/React, PostgreSQL, Redis) with 50+ users, 140+ followers and 9,000+ views to follow representatives, votes and bills.','Engineered a RAG explanation pipeline (Congress.gov, pgvector, voyage-law-2, USLM XML chunking, Claude API) with hybrid retrieval and reranking.'], links:[['polity-ai.com','https://www.polity-ai.com']]},
+  alignment:{name:'AI Alignment Club', stop:'96 St–Amsterdam Av', lines:'T', title:'AI Alignment Club', org:'Columbia University', tags:['Policy Fellow'], bullets:[]},
+  skills:{name:'Skills Depot', stop:'14 St–Union Sq', lines:'T', title:'Skills Depot', org:'Tools of the trade', tags:['Python','R','C++','Java'], bullets:['Data analysis & visualization, statistical methods.','Qualitative & quantitative research; legal briefs and motions.','Microsoft Office, Google Suite, DaVinci Resolve, Canva, social media management.','Languages: English, Spanish, Mandarin, Shanghainese. (Also fluent in legalese.)']},
+  sundial:{name:'Columbia Sundial', stop:'Riverside Dr–86 St', lines:'W', title:'Columbia Sundial', org:'Staff Editor', tags:['Journalism'], bullets:['Reported features and cultural criticism covering institutions, ideas and the people behind them.']},
+  briefs:{name:'Policy Briefs', stop:'57 St–12 Av', lines:'W', title:'Policy Briefs', org:'AI & governance', tags:['Research'], bullets:['Proposals on classroom AI policies and federal incentives for open-source AI development.']},
+  essays:{name:'Competition Essays', stop:'Chelsea Piers–23 St', lines:'W', title:'Competition Essays', org:'National and international competitions', tags:['Awards'], bullets:['John Locke Institute: High Distinction (top 5%).','Profiles in Courage: Certificate of Excellence (top 15%).']},
+  fiction:{name:'Fiction & Blog', stop:'Christopher St', lines:'W', title:'Fiction & Blog', org:'Original fiction on technology, identity and power', tags:['Drafts','Blog'], bullets:['Book and short story drafts; complete works available on request.','Blog: Walking with the Wheel.'], links:[['Walking with the Wheel','https://ezc18.substack.com']]},
+  archery:{name:'Archery', stop:'North Meadow', lines:'S', title:'Olympic Archery', org:'A decade of precision at the line', tags:['Paris Olympic Trials','USA Archery Level 2 Coach'], bullets:['Co-President, Columbia Archery Club.']},
+  music:{name:'Music', stop:'Strawberry Fields · 72 St', lines:'S', title:'EDM & Indie Pop', org:'Two genres that have no business together but somehow do', tags:['Now playing: Sublime — Slenderbodies'], bullets:[]},
+  lit:{name:'Literature', stop:'Alice in Wonderland · 74 St', lines:'S', title:'Classic Literature', org:'Learning to live life alongside the characters themselves', tags:['Now reading: The Master and Margarita'], bullets:[]},
+  chess:{name:'Speed Chess', stop:'Chess & Checkers House', lines:'S', title:'Speed Chess', org:'Blitz and bullet. The game compressed to its sharpest form.', tags:['Off-duty'], bullets:[]},
+  secret:{name:'Unmarked Station', stop:'Chinatown · not on any line', lines:'', title:'Emeric’s Favorites', org:'You found the unmarked station. Here’s what’s off the record.', tags:['Sealed exhibit'], bullets:[], fav:[['Food & drink','Chocolate milk <span>non-negotiable</span><br>Any savory soup <span>all of them</span><br>Shēngjiān bāo <span>pan-fried perfection</span>'],['Music','Gooey <span>Glass Animals</span><br>Polish Girl <span>Neon Indian</span><br>Arrow <span>Half Alive</span>'],['Books','Speaker for the Dead<br>Norwegian Wood<br>Severance'],['Shows & film','Never Have I Ever<br>Ajin: Demi-Human<br>Beef'],['Ideas','Cyberpunk<br>Human eschatology<br>Great literature'],['Guilty pleasures','Manga, manhwa, manhua<br>Rom-coms<br>Perpetual earbuds']]}
+};
+const SVGNS='http://www.w3.org/2000/svg';
+const $=s=>document.querySelector(s);
+const el=(t,a={},p)=>{const e=document.createElementNS(SVGNS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+const css=v=>getComputedStyle(document.body).getPropertyValue(v).trim();
+const REDUCED=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const svg=$('#map'), world=$('#world'), overlay=$('#overlay');
+
+/* ---------- view state ---------- */
+const view={k:1,tx:0,ty:0,rot:0};
+function rotPt(x,y){return view.rot?[-y,x]:[x,y]}
+function w2s(x,y){const [X,Y]=rotPt(x,y);return [X*view.k+view.tx,Y*view.k+view.ty]}
+function s2w(sx,sy){const X=(sx-view.tx)/view.k,Y=(sy-view.ty)/view.k;return view.rot?[Y,-X]:[X,Y]}
+
+/* ---------- static world layers ---------- */
+for(const [name,d] of Object.entries(MAP.land)){ if(d) el('path',{d,class:'land'+(name==='Manhattan'?' mhtn':'')},world); }
+$('#mclipPath').setAttribute('d',MAP.land.Manhattan);
+const gridG=el('g',{'clip-path':'url(#mclip)'},world);
+for(const [a,b,m] of MAP.grid) el('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],class:'gridl'+(m?' m':'')},gridG);
+el('polyline',{points:MAP.bway.map(p=>p.join(',')).join(' '),class:'bway'},gridG);
+el('polygon',{points:MAP.park.map(p=>p.join(',')).join(' '),class:'park'},world);
+
+/* rounded-corner path through points */
+function rounded(pts,r=7){
+  if(pts.length<3)return 'M'+pts.map(p=>p.join(' ')).join('L');
+  let d='M'+pts[0].join(' ');
+  for(let i=1;i<pts.length-1;i++){
+    const [x0,y0]=pts[i-1],[x1,y1]=pts[i],[x2,y2]=pts[i+1];
+    const l1=Math.hypot(x1-x0,y1-y0),l2=Math.hypot(x2-x1,y2-y1);const rr=Math.min(r,l1/2,l2/2);
+    const ax=x1+(x0-x1)*rr/l1,ay=y1+(y0-y1)*rr/l1,bx=x1+(x2-x1)*rr/l2,by=y1+(y2-y1)*rr/l2;
+    d+=`L${ax.toFixed(1)} ${ay.toFixed(1)}Q${x1} ${y1} ${bx.toFixed(1)} ${by.toFixed(1)}`;
+  }
+  return d+'L'+pts[pts.length-1].join(' ');
+}
+const ROUTES=[['S','shuttle',5,'1 7'],['W','writing',6],['L','law',6],['L','lawext',6,'7 9'],['P','policy',6],['T','tech',6]];
+const routeEls={L:[],P:[],T:[],W:[],S:[]}, pathFor={};
+const routeG=el('g',{},world);
+for(const [L,key,w,dash] of ROUTES){
+  const d=rounded(MAP.lines[key],key==='lawext'?3:8);
+  if(!dash){const gl=el('path',{d,class:'route glow',stroke:`var(${LINES[L].color})`,'stroke-width':w+10},routeG);routeEls[L].push(gl);}
+  const p=el('path',{d,class:'route',stroke:`var(${LINES[L].color})`,'stroke-width':w},routeG);
+  if(dash)p.setAttribute('stroke-dasharray',dash);
+  routeEls[L].push(p);
+  if(key!=='lawext')pathFor[L]=p;
+}
+
+/* ---------- overlay: labels, stations, trains ---------- */
+const labelG=el('g',{},overlay), trainG=el('g',{},overlay), stG=el('g',{},overlay);
+const labelEls=MAP.labels.map(([t,p,kind])=>{const e=el('text',{class:'lbl '+(kind==='park'?'parklbl':kind),'text-anchor':'middle'},labelG);e.textContent=t;return {e,p,kind}});
+const stEls={};
+const lineVar=c=>`var(${LINES[c].color})`;
+for(const [id,s] of Object.entries(MAP.stations)){
+  const info=ST[id];
+  const g=el('g',{class:'st','data-id':id,tabindex:0,role:'button','aria-label':`${info.name}, ${info.stop}${info.lines?'. Lines: '+[...info.lines].map(c=>LINES[c].name).join(', '):''}`},stG);
+  if(id==='secret'){g.style.display='none';g.setAttribute('tabindex','-1');}
+  el('circle',{class:'hit',r:22},g);
+  el('circle',{class:'pulse',r:8},g);
+  let shape;
+  if(s.kind==='hub'||s.kind==='xfer'){
+    shape={o:el('line',{stroke:'var(--capsule)','stroke-width':s.kind==='hub'?24:20,'stroke-linecap':'round'},g), i:el('line',{stroke:'var(--stopfill)','stroke-width':s.kind==='hub'?14:11,'stroke-linecap':'round'},g), ring:el('line',{class:'ring',stroke:'none','stroke-width':0},g)};
+  }else if(s.kind==='term'){
+    el('circle',{r:11,fill:'var(--capsule)'},g);el('circle',{r:6,fill:'var(--stopfill)'},g);el('circle',{r:3,fill:'var(--capsule)'},g);el('circle',{class:'ring',r:15,fill:'none'},g);
+  }else if(s.kind==='future'){
+    el('circle',{r:7,fill:'var(--stopfill)',stroke:lineVar('L'),'stroke-width':2.5,'stroke-dasharray':'3 3'},g);el('circle',{class:'ring',r:12,fill:'none'},g);
+  }else if(s.kind==='secret'){
+    el('rect',{x:-8,y:-8,width:16,height:16,rx:3,fill:'var(--accent)',transform:'rotate(45)'},g);el('circle',{class:'ring',r:14,fill:'none'},g);
+  }else{
+    const c=info.lines[0];
+    el('circle',{r:c==='S'?5:6.5,fill:'var(--stopfill)',stroke:lineVar(c),'stroke-width':c==='S'?2.5:3.5},g);el('circle',{class:'ring',r:12,fill:'none'},g);
+  }
+  const nm=el('text',{class:'nm lbl'},g);nm.textContent=info.name;
+  const sb=el('text',{class:'sb lbl'},g);sb.textContent=info.stop;
+  stEls[id]={id,g,s,shape,nm,sb};
+  g.addEventListener('click',e=>{e.stopPropagation();select(id)});
+  g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();select(id)}});
+}
+const DIRS={columbia:['w','n'],lawreview:['s','w'],prelaw:['s','w'],usao:['s','w'],contact:['n','e'],lawschool:['w','s'],policyinst:['n','e'],senate:['s','e'],nanda:['w','n'],polity:['n','e'],alignment:['n','e'],skills:['n','e'],sundial:['s','w'],briefs:['s','w'],essays:['s','w'],fiction:['s','w'],archery:['n','e'],lit:['n','e'],music:['s','w'],chess:['ne','e'],secret:['e','e']};
+const TIER1=new Set(['columbia','nanda','polity','contact','lawschool','secret']);
+function placeLabel(st,cx,cy,half){st.cx=cx;st.cy=cy;st.hx=half?half[0]:0;st.hy=half?half[1]:0}
+/* label layout: try candidate spots, avoid other labels, markers and track */
+const CANDS=['n','s','e','w','ne','nw','se','sw'];
+function geom(dir,st,wN,wS,withSub){
+  const {cx,cy,hx,hy}=st, m=12, H=withSub?27:14, W=Math.max(wN,withSub?wS:0);
+  let x=cx,anchor='middle',top;
+  if(dir[0]==='n'){top=cy-hy-m-H} else if(dir[0]==='s'){top=cy+hy+m-2} else {top=cy-(withSub?14:7)}
+  if(dir==='e'){x=cx+hx+m;anchor='start'} else if(dir==='w'){x=cx-hx-m;anchor='end'}
+  else if(dir==='ne'||dir==='se'){x=cx-6;anchor='start'} else if(dir==='nw'||dir==='sw'){x=cx+6;anchor='end'}
+  const x0=anchor==='start'?x:anchor==='end'?x-W:x-W/2;
+  return {x,anchor,ny:top+11,sy:top+24,box:[x0-3,top-2,x0+W+3,top+H+2]};
+}
+const hit=(a,b)=>a[0]<b[2]&&a[2]>b[0]&&a[1]<b[3]&&a[3]>b[1];
+let SAMPLES=null;
+function trackSamples(){
+  if(SAMPLES)return SAMPLES;SAMPLES=[];
+  for(const p of routeG.querySelectorAll('path.route:not(.glow)')){const n=p.getTotalLength();for(let d=0;d<n;d+=3){const q=p.getPointAtLength(d);SAMPLES.push([q.x,q.y])}}
+  return SAMPLES;
+}
+let lastLayout='';
+function layoutLabels(){
+  const key=view.k.toFixed(3)+'|'+view.rot+'|'+(current||'')+'|'+Math.round(view.tx/40)+'|'+Math.round(view.ty/40);
+  if(key===lastLayout)return;lastLayout=key;
+  const pts=trackSamples().map(([x,y])=>{const [X,Y]=rotPt(x,y);return [X*view.k,Y*view.k]});
+  const sc=(v)=>[v[0]-view.tx,v[1]-view.ty];
+  const list=Object.values(stEls).filter(st=>st.g.style.display!=='none');
+  const markers=list.map(st=>{const [x,y]=sc([st.cx,st.cy]);return [x-st.hx-9,y-st.hy-9,x+st.hx+9,y+st.hy+9]});
+  const prio=id=>id===current?0:TIER1.has(id)?1:2;
+  list.sort((a,b)=>prio(a.id)-prio(b.id));
+  const placed=[];
+  for(const sel of ['.top .brand','.topnav','.intro','.ctrls',panel.classList.contains('open')?'.panel':null]){if(!sel)continue;const r=document.querySelector(sel).getBoundingClientRect();if(r.width)placed.push([r.left-view.tx,r.top-view.ty,r.right-view.tx,r.bottom-view.ty])}
+  const uiCount=placed.length;
+  for(const st of list){
+    if(st.wN==null){st.nm.style.display=st.sb.style.display='';st.wN=st.nm.getComputedTextLength();st.wS=st.sb.getComputedTextLength()}
+    const pref=(DIRS[st.id]||['n','n'])[view.rot?1:0];
+    const local={...st,cx:st.cx-view.tx,cy:st.cy-view.ty};
+    let best=null;
+    for(const withSub of (view.k>=0.62?[true,false]:[false])){
+      for(const dir of [pref,...CANDS.filter(c=>c!==pref)]){
+        const g=geom(dir,local,st.wN,st.wS,withSub);
+        if(placed.some(b=>hit(b,g.box)))continue;
+        if(markers.some((m,i)=>list[i]!==st&&hit(m,g.box)))continue;
+        let cost=dir===pref?0:3;
+        for(const [x,y] of pts)if(x>g.box[0]&&x<g.box[2]&&y>g.box[1]&&y<g.box[3])cost+=1;
+        if(!best||cost<best.cost)best={...g,cost,withSub};
+        if(cost===0)break;
+      }
+      if(best&&best.cost<=6)break;
+    }
+    const show=!!best&&(view.k>=0.5||TIER1.has(st.id)||st.id===current);
+    st.nm.style.display=show?'':'none';st.sb.style.display=show&&best.withSub?'':'none';
+    if(!show)continue;
+    placed.push(best.box);
+    for(const [t,yy] of [[st.nm,best.ny],[st.sb,best.sy]]){t.setAttribute('x',(best.x-local.cx).toFixed(1));t.setAttribute('y',(yy-local.cy).toFixed(1));t.setAttribute('text-anchor',best.anchor)}
+  }
+  // hide map labels that collide with station labels
+  for(const L of labelEls){
+    L.hide=false;if(L.kind==='hood'&&view.k<1.15){L.e.style.display='none';continue}
+    L.e.style.display='';
+    const [x,y]=sc(w2s(L.p[0],L.p[1]));const w=L.w||(L.w=L.e.getComputedTextLength());
+    const bb=[x-w/2,y-12,x+w/2,y+3];
+    if(placed.slice(uiCount).some(b=>hit(b,bb))||markers.some(m=>hit(m,bb))){L.hide=true;L.e.style.display='none'}
+  }
+}
+
+/* trains */
+const trains=[];
+if(!REDUCED){
+  for(const L of Object.keys(LINES)){
+    const p=pathFor[L], len=p.getTotalLength();
+    for(let i=0;i<2;i++){
+      const t=el('g',{class:'train'},trainG);
+      el('rect',{x:-9,y:-3.5,width:18,height:7,rx:3.5,fill:lineVar(L),stroke:'var(--halo)','stroke-width':1.5},t);
+      el('rect',{x:3,y:-1.5,width:4,height:3,rx:1,fill:'#fff',opacity:.85},t);
+      trains.push({L,el:t,p,len,pos:i===0?len*.15:len*.65,dir:i===0?1:-1,speed:22+Math.random()*8});
+    }
+  }
+}
+let lastT=performance.now();
+function tickTrains(now){
+  const dt=Math.min(.05,(now-lastT)/1000);lastT=now;
+  for(const tr of trains){
+    tr.pos+=tr.dir*tr.speed*dt;
+    if(tr.pos>tr.len){tr.pos=tr.len;tr.dir=-1}else if(tr.pos<0){tr.pos=0;tr.dir=1}
+    const a=tr.p.getPointAtLength(tr.pos), b=tr.p.getPointAtLength(Math.min(tr.len,Math.max(0,tr.pos+tr.dir*2)));
+    const [x1,y1]=w2s(a.x,a.y),[x2,y2]=w2s(b.x,b.y);
+    const ang=Math.atan2(y2-y1,x2-x1)*180/Math.PI;
+    tr.el.setAttribute('transform',`translate(${x1.toFixed(1)} ${y1.toFixed(1)}) rotate(${ang.toFixed(1)})`);
+  }
+  requestAnimationFrame(tickTrains);
+}
+
+/* ---------- render ---------- */
+function clampView(){
+  const [x0,y0,x1,y1]=BOUNDS;const c=[[x0,y0],[x1,y0],[x1,y1],[x0,y1]].map(([x,y])=>w2s(x,y));
+  const X0=Math.min(...c.map(p=>p[0])),X1=Math.max(...c.map(p=>p[0])),Y0=Math.min(...c.map(p=>p[1])),Y1=Math.max(...c.map(p=>p[1]));
+  const m=160;
+  if(X1<m)view.tx+=m-X1; if(X0>innerWidth-m)view.tx-=X0-(innerWidth-m);
+  if(Y1<m)view.ty+=m-Y1; if(Y0>innerHeight-m)view.ty-=Y0-(innerHeight-m);
+}
+function render(){
+  clampView();
+  world.setAttribute('transform',`translate(${view.tx} ${view.ty}) scale(${view.k}) rotate(${view.rot})`);
+  const k=view.k;
+
+  for(const L of labelEls){const {e,p,kind}=L;
+    const [x,y]=w2s(p[0],p[1]);e.setAttribute('x',x.toFixed(1));e.setAttribute('y',y.toFixed(1));
+    e.style.display=((kind==='hood'&&k<1.15)||L.hide)?'none':'';
+  }
+  for(const st of Object.values(stEls)){
+    const {s,shape,g}=st;
+    if(shape){
+      const [a,b]=s.ends.map(p=>w2s(p[0],p[1]));
+      const cx=(a[0]+b[0])/2, cy=(a[1]+b[1])/2;
+      for(const ln of [shape.o,shape.i]){ln.setAttribute('x1',(a[0]-cx).toFixed(1));ln.setAttribute('y1',(a[1]-cy).toFixed(1));ln.setAttribute('x2',(b[0]-cx).toFixed(1));ln.setAttribute('y2',(b[1]-cy).toFixed(1));}
+      g.setAttribute('transform',`translate(${cx.toFixed(1)} ${cy.toFixed(1)})`);
+      const pad=s.kind==='hub'?12:10;
+      placeLabel(st,cx,cy,[Math.abs(a[0]-b[0])/2+pad-6,Math.abs(a[1]-b[1])/2+pad-6]);
+      g.querySelector('.hit').setAttribute('r',Math.max(22,Math.hypot(a[0]-b[0],a[1]-b[1])/2+12));
+    }else{
+      const [x,y]=w2s(s.x,s.y);g.setAttribute('transform',`translate(${x.toFixed(1)} ${y.toFixed(1)})`);placeLabel(st,x,y,null);
+    }
+  }
+  layoutLabels();
+  // scale bar: pick a nice length
+  const m=[250,500,1000,2000,5000].find(v=>v/10*k>=70)||5000;
+  $('#scaleBar').style.width=(m/10*k)+'px';$('#scaleTxt').textContent=m>=1000?(m/1000)+' km':m+' m';
+  $('#needle').style.transform=`rotate(${MAP.north+view.rot}deg)`;
+}
+
+/* ---------- fit & fly ---------- */
+const BOUNDS=(()=>{let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const pts of Object.values(MAP.lines))for(const [x,y] of pts){x0=Math.min(x0,x);y0=Math.min(y0,y);x1=Math.max(x1,x);y1=Math.max(y1,y)}return [x0-40,y0-40,x1+40,y1+60]})();
+function safeArea(){
+  const W=innerWidth,H=innerHeight,mobile=W<=760;
+  const top=(mobile?98+$('#intro').offsetHeight:112)+12;
+  const left=mobile?12:Math.min(18+$('#intro').offsetWidth+16,W*0.3);
+  const right=W-12-(panel.classList.contains('open')&&!mobile?408:0);
+  const bottom=H-(panel.classList.contains('open')&&mobile?panel.offsetHeight:0)-16;
+  return {left,top,right,bottom};
+}
+function fitView(){
+  view.rot=innerHeight>innerWidth*1.15?90:0;
+  const [x0,y0,x1,y1]=BOUNDS;
+  const c=[[x0,y0],[x1,y0],[x1,y1],[x0,y1]].map(([x,y])=>rotPt(x,y));
+  const X0=Math.min(...c.map(p=>p[0])),X1=Math.max(...c.map(p=>p[0])),Y0=Math.min(...c.map(p=>p[1])),Y1=Math.max(...c.map(p=>p[1]));
+  const W=innerWidth,H=innerHeight,mobile=W<=760;
+  const portrait=!!view.rot;
+  const introB=mobile?$('#intro').getBoundingClientRect().bottom:104;
+  const area=portrait?{left:70,top:introB+40,right:W-70,bottom:H-36}:{left:mobile?90:170,top:mobile?introB+30:150,right:W-(mobile?40:60),bottom:H-(mobile?30:60)};
+  const k=Math.min((area.right-area.left)/(X1-X0),(area.bottom-area.top)/(Y1-Y0));
+  return {k,tx:(area.left+area.right)/2-(X0+X1)/2*k,ty:(area.top+area.bottom)/2-(Y0+Y1)/2*k,rot:view.rot};
+}
+let fitK=1, anim=null;
+function flyTo(target,ms=650){
+  if(REDUCED||ms===0){Object.assign(view,target);render();return}
+  const from={...view},t0=performance.now();cancelAnimationFrame(anim);
+  const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+  const step=now=>{const t=Math.min(1,(now-t0)/ms),e=ease(t);
+    // interpolate in log-zoom around screen-space to keep it smooth
+    view.k=from.k*Math.pow(target.k/from.k,e);view.tx=from.tx+(target.tx-from.tx)*e;view.ty=from.ty+(target.ty-from.ty)*e;render();
+    if(t<1)anim=requestAnimationFrame(step)};
+  anim=requestAnimationFrame(step);
+}
+function centerOn(id,minK){
+  const s=MAP.stations[id];const sa=safeArea();
+  const k=Math.max(view.k,minK||fitK*1.6);
+  const [X,Y]=rotPt(s.x,s.y);
+  flyTo({k,tx:(sa.left+sa.right)/2-X*k,ty:(sa.top+sa.bottom)/2-Y*k});
+}
+
+/* ---------- interaction: pan / zoom ---------- */
+function zoomAt(f,sx,sy){
+  const nk=Math.min(fitK*7,Math.max(fitK*0.7,view.k*f));f=nk/view.k;
+  view.tx=sx-(sx-view.tx)*f;view.ty=sy-(sy-view.ty)*f;view.k=nk;render();
+}
+svg.addEventListener('wheel',e=>{e.preventDefault();cancelAnimationFrame(anim);const d=e.deltaMode===1?e.deltaY*16:e.deltaY;zoomAt(Math.exp(-d*0.0018),e.clientX,e.clientY)},{passive:false});
+const ptrs=new Map();let lastPinch=null,moved=0;
+svg.addEventListener('pointerdown',e=>{if(e.target.closest('.st'))return;svg.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,[e.clientX,e.clientY]);moved=0;cancelAnimationFrame(anim);svg.classList.add('dragging')});
+svg.addEventListener('pointermove',e=>{
+  if(!ptrs.has(e.pointerId))return;const prev=ptrs.get(e.pointerId);ptrs.set(e.pointerId,[e.clientX,e.clientY]);
+  if(ptrs.size===1){view.tx+=e.clientX-prev[0];view.ty+=e.clientY-prev[1];moved+=Math.abs(e.clientX-prev[0])+Math.abs(e.clientY-prev[1]);render()}
+  else if(ptrs.size===2){const [a,b]=[...ptrs.values()];const d=Math.hypot(a[0]-b[0],a[1]-b[1]);const mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2;
+    if(lastPinch){zoomAt(d/lastPinch.d,mx,my);view.tx+=mx-lastPinch.mx;view.ty+=my-lastPinch.my;render()}lastPinch={d,mx,my};moved=99}
+});
+const endPtr=e=>{ptrs.delete(e.pointerId);if(ptrs.size<2)lastPinch=null;if(!ptrs.size)svg.classList.remove('dragging')};
+svg.addEventListener('pointerup',endPtr);svg.addEventListener('pointercancel',endPtr);
+svg.addEventListener('dblclick',e=>{if(e.target.closest('.st'))return;flyZoom(2,e.clientX,e.clientY)});
+function flyZoom(f,sx,sy){const nk=Math.min(fitK*7,Math.max(fitK*.7,view.k*f));const ff=nk/view.k;flyTo({k:nk,tx:sx-(sx-view.tx)*ff,ty:sy-(sy-view.ty)*ff},350)}
+$('#zin').onclick=()=>flyZoom(1.6,innerWidth/2,innerHeight/2);
+$('#zout').onclick=()=>flyZoom(1/1.6,innerWidth/2,innerHeight/2);
+$('#zfit').onclick=()=>flyTo(fitView());
+
+/* ---------- line filter ---------- */
+const active=new Set();
+const chips=$('#chips');
+for(const [c,L] of Object.entries(LINES)){
+  const b=document.createElement('button');b.className='chip';b.setAttribute('aria-pressed','false');b.dataset.line=c;
+  b.innerHTML=`<span class="bd" style="background:var(${L.color})">${c}</span>${L.name}`;
+  b.onclick=()=>{active.has(c)?active.delete(c):active.add(c);b.setAttribute('aria-pressed',active.has(c));applyFilter()};
+  chips.appendChild(b);
+}
+function applyFilter(){
+  const on=active.size>0;chips.classList.toggle('filtering',on);
+  for(const [c,els] of Object.entries(routeEls))els.forEach(e=>e.classList.toggle('dim',on&&!active.has(c)));
+  for(const [id,st] of Object.entries(stEls)){const ls=ST[id].lines;st.g.classList.toggle('dim',on&&id!=='secret'&&![...ls].some(c=>active.has(c)))}
+  trains.forEach(t=>t.el.classList.toggle('dim',on&&!active.has(t.L)));
+}
+
+/* ---------- panel ---------- */
+const panel=$('#panel'), pBody=$('#pBody');
+let current=null;
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function select(id,opts={}){
+  const info=ST[id];current=id;
+  Object.entries(stEls).forEach(([k,st])=>st.g.classList.toggle('sel',k===id));document.body.classList.add('panel-open');
+  const badges=[...info.lines].map(c=>`<span class="bd" style="background:var(${LINES[c].color})" title="${LINES[c].name}">${c}</span>`).join(' ');
+  let h=`<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">${badges}<span class="mono" style="font-size:11px;color:var(--dim);margin-left:4px">${esc(info.stop)}</span></div>`;
+  h+=`<h2>${esc(info.title)}</h2><div class="org">${esc(info.org)}</div>`;
+  if(info.tags&&info.tags.length)h+=`<div class="meta">${info.tags.map(t=>`<span class="tag mono">${esc(t)}</span>`).join('')}</div>`;
+  if(info.bullets.length)h+=`<ul>${info.bullets.map(b=>`<li>${esc(b)}</li>`).join('')}</ul>`;
+  if(info.fav)h+=`<div class="fav-grid">${info.fav.map(([t,v])=>`<div><h3>${esc(t)}</h3>${v}</div>`).join('')}</div>`;
+  if(info.links)h+=`<div class="links">${info.links.map(([l,u])=>`<a href="${esc(u)}" ${u.startsWith('http')?'target="_blank" rel="noopener noreferrer"':''}>${esc(l)} →</a>`).join('')}</div>`;
+  if(info.lines){
+    h+=`<div class="nav-lines"><div class="kicker mono" style="color:var(--dim)">Ride on</div>`;
+    for(const c of info.lines){const o=ORDER[c],i=o.indexOf(id);const pv=o[i-1],nx=o[i+1];
+      h+=`<div class="navrow"><span class="bd" style="background:var(${LINES[c].color})">${c}</span>`+
+        `<button class="navbtn" data-go="${pv||''}" ${pv?'':'disabled'}><small>← prev</small>${pv?esc(ST[pv].name):'—'}</button>`+
+        `<button class="navbtn next" data-go="${nx||''}" ${nx?'':'disabled'}><small>next →</small>${nx?esc(ST[nx].name):'End of line'}</button></div>`}
+    h+=`</div>`;
+  }
+  pBody.innerHTML=h;pBody.scrollTop=0;
+  pBody.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{if(b.dataset.go){select(b.dataset.go);stEls[b.dataset.go].g.focus({preventScroll:true})}});
+  $('#pKicker').textContent=id==='secret'?'Off the record':(info.lines.length>1&&id!=='columbia'?'Transfer station':'Now arriving');
+  panel.classList.add('open');
+  if(!opts.noFly)requestAnimationFrame(()=>centerOn(id));
+}
+function closePanel(){panel.classList.remove('open');document.body.classList.remove('panel-open');Object.values(stEls).forEach(st=>st.g.classList.remove('sel'));current=null;render()}
+$('#closeBtn').onclick=closePanel;
+svg.addEventListener('click',e=>{if(!e.target.closest('.st')&&moved<5&&panel.classList.contains('open')&&innerWidth<=760)closePanel()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&panel.classList.contains('open'))closePanel()});
+$('#contactBtn').onclick=()=>select('contact');
+$('#aboutBtn').onclick=()=>{if(innerWidth<=760)$('#intro').classList.toggle('expanded');select('columbia')};
+
+/* ---------- theme ---------- */
+$('#themeBtn').onclick=()=>{const day=document.body.classList.toggle('day');$('#themeBtn').setAttribute('aria-pressed',day);$('#themeIcon').textContent=day?'☀':'☾';$('#themeLbl').textContent=day?'Day survey':'Night service'};
+
+/* ---------- ticker ---------- */
+const NEWS=[['--W','Good service on all lines'],['--L','L: extension to Law School (Brooklyn Heights) under construction'],['--P','P and T share tracks on 42 St between 8 Av and Grand Central'],['--S','S: Off-Duty Shuttle runs evenings and weekends through Central Park'],['--T','T: new service to PolityAI, now serving 9,000+ riders'],['--accent','Rumor: an unmarked station opens if you knock on the EZC sign five times']];
+const tk=NEWS.map(([c,t])=>`<span><span class="dot" style="background:var(${c})"></span>${esc(t)}</span>`).join('');
+$('#ticker').innerHTML=tk+tk;
+
+/* ---------- easter egg ---------- */
+let knocks=[];
+$('#brand').onclick=()=>{const now=Date.now();knocks=knocks.filter(t=>now-t<1800);knocks.push(now);
+  if(knocks.length>=5){knocks=[];const g=stEls.secret.g;g.style.display='';g.setAttribute('tabindex','0');toast('An unmarked station has opened in Chinatown.');select('secret')}
+  else if(knocks.length===1)flyTo(fitView())};
+let toastT;function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('show'),3200)}
+
+/* ---------- boot ---------- */
+function init(){const v=fitView();fitK=v.k;Object.assign(view,v);lastLayout='';render()}
+init();
+if(document.fonts)document.fonts.ready.then(()=>{Object.values(stEls).forEach(st=>st.wN=null);labelEls.forEach(L=>L.w=null);lastLayout='';render()});
+let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{const wasRot=view.rot;const v=fitView();fitK=v.k;if(v.rot!==wasRot||!current)Object.assign(view,v);else view.rot=wasRot;render()},120)});
+if(!REDUCED)requestAnimationFrame(tickTrains);
+</script>
+</body>
+</html>
