@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 # Preview this site in the iOS Simulator.
-#   ./ios-preview.sh                      # index-fancy.html on iPhone 17 Pro
-#   ./ios-preview.sh index.html           # a different page
+#   ./ios-preview.sh                      # index.html on iPhone 17 Pro
+#   ./ios-preview.sh index-old.html       # a different page
 #   DEVICE="iPhone Air" ./ios-preview.sh  # a different device
 set -euo pipefail
 
-PAGE="${1:-index-fancy.html}"
+PAGE="${1:-index.html}"
 DEVICE="${DEVICE:-iPhone 17 Pro}"
 PORT="${PORT:-8090}"
 
