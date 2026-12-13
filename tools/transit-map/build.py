@@ -71,5 +71,6 @@ import os; print(os.path.getsize('mapdata.json'))
 import os
 here = os.path.dirname(os.path.abspath(__file__))
 src = open(os.path.join(here, 'transit.src.html')).read()
-open(os.path.join(here, '..', '..', 'transit.html'), 'w').write(src.replace('/*MAPDATA*/', open('mapdata.json').read()))
+content = open(os.path.join(here, 'content.js')).read()
+open(os.path.join(here, '..', '..', 'transit.html'), 'w').write(src.replace('/*MAPDATA*/', open('mapdata.json').read()).replace('/*CONTENT*/', content))
 print('wrote transit.html')
