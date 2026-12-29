@@ -3,6 +3,9 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Share+Tech+Mono&family=Cinzel:wght@700;900&family=Playfair+Display:ital@1&display=swap">
 <title>Emeric Z. Chang</title>
 <link rel="icon" href="/favicon.ico" sizes="any"/>
 <link rel="icon" type="image/png" sizes="192x192" href="/images/favicon-192x192.png"/>
@@ -12,7 +15,6 @@
 <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png"/>
 <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png"/>
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Share+Tech+Mono&family=Cinzel:wght@700;900&family=Playfair+Display:ital@1&display=swap');
 
   :root{--gold:#c9a84c;--gold-dim:#7a6228;--gold-glow:rgba(201,168,76,0.35);--neon:#00c8ff;--neon-dim:#005f7a;--bg:#080b10;--bg2:#0d1117;--text:#d0d8e8;--text-dim:#8392a8;--red:#ff3c5a;--border-subtle:rgba(201,168,76,0.15);--border-med:rgba(201,168,76,0.2);--card-bg:rgba(201,168,76,0.02);--card-hover-bg:rgba(0,200,255,0.04);--card-hover-border:var(--neon);--tag-cs-bg:rgba(0,200,255,0.08);--tag-cs-c:var(--neon);--tag-cs-b:rgba(0,200,255,0.2);--tag-pol-bg:rgba(201,168,76,0.08);--tag-pol-c:var(--gold);--tag-pol-b:rgba(201,168,76,0.2);--tag-jour-bg:rgba(255,60,90,0.08);--tag-jour-c:var(--red);--tag-jour-b:rgba(255,60,90,0.2);--tag-essay-c:#a78bfa;--tag-essay-bg:rgba(167,139,250,0.05);--tag-essay-b:rgba(167,139,250,0.25);--nav-bg:rgba(8,11,16,0.92);--scanline-opacity:1;--grid-opacity:1;--portrait-grayscale:0.6;--portrait-contrast:1.3;--portrait-brightness:0.85;--mono:'Share Tech Mono',monospace;--serif:'EB Garamond',serif;--title:'Cinzel',serif;--blog:'Playfair Display',serif;
     }
@@ -74,7 +76,7 @@
   .portrait-frame img{width:100%;height:100%;object-fit:cover;object-position:center top;filter:grayscale(var(--portrait-grayscale)) contrast(var(--portrait-contrast)) brightness(var(--portrait-brightness));transition:filter 0.5s}.portrait-frame:hover img{filter:grayscale(calc(var(--portrait-grayscale) - 0.2)) contrast(calc(var(--portrait-contrast) - 0.1)) brightness(calc(var(--portrait-brightness) + 0.05))}
   .portrait-frame::before{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(160deg,rgba(201,168,76,0.2),rgba(0,200,255,0.12));mix-blend-mode:color;pointer-events:none;transition:background 0.5s}
   .portrait-frame::after{content:'';position:absolute;inset:0;z-index:2;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,0.12) 2px,rgba(0,0,0,0.12) 4px);pointer-events:none;transition:opacity 0.5s}
-  .portrait-bar{position:absolute;bottom:0;left:0;right:0;z-index:3;font-family:var(--mono);font-size:0.6875rem;letter-spacing:0.2em;text-align:center;color:var(--neon-dim);padding:7px;background:rgba(8,11,16,0.88);border-top:1px solid rgba(0,200,255,0.15);text-transform:uppercase;transition:all 0.5s}body.theme-law .portrait-bar{background:rgba(243,236,224,0.9);border-top-color:var(--border-subtle)}
+  .portrait-bar{position:absolute;bottom:0;left:0;right:0;z-index:3;font-family:var(--mono);font-size:0.6875rem;letter-spacing:0.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center;color:var(--neon-dim);padding:7px;background:rgba(8,11,16,0.88);border-top:1px solid rgba(0,200,255,0.15);text-transform:uppercase;transition:all 0.5s}body.theme-law .portrait-bar{background:rgba(243,236,224,0.9);border-top-color:var(--border-subtle)}
 
   #about{background:var(--bg2);border-top:1px solid var(--border-subtle);transition:background 0.5s,border-color 0.5s}
   .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}.about-bio p{color:var(--text);margin-bottom:1rem;transition:color 0.5s}.about-bio p:first-child::first-letter{font-size:3.2rem;font-family:var(--title);color:var(--gold);float:left;line-height:0.75;margin-right:0.1em;margin-top:0.1em;transition:color 0.5s}
@@ -445,7 +447,7 @@
     transition:opacity 1.2s ease}
   /* filter lives on the image, not the wrap, so the scrim/vignette below stay untinted */
   .hero-photo{position:absolute;inset:0;
-    background:url('./images/hero-city.jpg') center/cover no-repeat;
+    background:url('./images/hero-city.webp') center/cover no-repeat;
     filter:brightness(.42) contrast(1.06) saturate(.72) hue-rotate(-10deg)}
   /* themed scrim — flips with --bg, same as the scrub layer */
   .hero-photo-wrap::after{content:'';position:absolute;inset:0;background:var(--bg);opacity:.55;
@@ -472,7 +474,7 @@
        stale tiles over the page. Swap it for its own poster frame — identical
        pixels, one less layer, and no video decoding on battery. */
     .scrub-bg{display:none}
-    .scrub-bg-wrap{background:url("./images/justice-bg-poster.jpg") center/cover no-repeat,
+    .scrub-bg-wrap{background:url("./images/justice-bg-poster.webp") center/cover no-repeat,
       radial-gradient(120% 90% at 50% 28%, #10243a 0%, #0a1420 42%, #05070b 100%)}
   }
   /* Boot sequence on load — same overlay the 5x-logo easter egg uses */
@@ -499,8 +501,8 @@
 
 <!-- FANCY: scroll-scrubbed cinematic background (Circuit Lady Justice) -->
 <div class="scrub-bg-wrap" id="scrubWrap" aria-hidden="true">
-  <video id="scrubVideo" class="scrub-bg" muted playsinline preload="auto"
-         poster="./images/justice-bg-poster.jpg">
+  <video id="scrubVideo" class="scrub-bg" muted playsinline preload="none"
+         poster="./images/justice-bg-poster.webp">
     <source src="./images/justice-bg.mp4" type="video/mp4">
   </video>
 </div>
@@ -546,7 +548,7 @@
     </div>
     <div class="hero-right" id="heroRight">
       <div class="portrait-frame" id="portraitFrame">
-        <img id="portraitImg" src="./images/DSC01828.JPG" alt="Emeric Z. Chang" />
+        <img id="portraitImg" src="./images/portrait-900.webp" width="900" height="601" decoding="async" fetchpriority="high" alt="Emeric Z. Chang" />
         <div class="portrait-bar">Columbia ▪ Poli Sci ▪ CS ▪ Archery ▪ Policy ▪ Justice</div>
       </div>
     </div>
@@ -813,9 +815,15 @@ let radarDrawn=false;
 function lerp(a,b,t){return a+(b-a)*t}
 function clamp(v,min,max){return Math.min(Math.max(v,min),max)}
 
+let plxKey='';
 function parallaxLoop(){
   const scrollY=Math.round(window.scrollY);
   const vh=window.innerHeight;
+  // Everything below depends only on scroll position, viewport and theme:
+  // skip the style writes and layout reads on frames where none of them changed.
+  const key=scrollY+'|'+vh+'|'+document.body.className;
+  if(key===plxKey){window.requestAnimationFrame(parallaxLoop);return;}
+  plxKey=key;
   const docH=document.body.scrollHeight;
 
   // HERO LAYERS — different speeds create depth
@@ -1268,22 +1276,26 @@ document.addEventListener('click',(e)=>{const h=e.target.closest('.exhibit-list-
 
     let dur=0, cur=0, ready=false;
     if(hasScrub){
-      video.addEventListener('loadedmetadata',()=>{dur=video.duration||0;ready=true;try{video.pause();}catch(e){}});
+      video.addEventListener('loadedmetadata',()=>{dur=video.duration||0;ready=true;if(doScrub){try{video.pause();}catch(e){}}});
       video.addEventListener('error',()=>wrap.classList.add('poster-only'));
     }
 
     // Fully buffer the short clip into memory so scrub-seeks are instant and don't
     // depend on server byte-range support. Progressive <source> stays as the fallback;
     // the poster covers the brief load gap. Only worth it on the scrubbing path.
-    if(hasScrub && doScrub && window.fetch && 'URL' in window && URL.createObjectURL){
+    // Phones loop a light 640px clip instead of the 1280px all-keyframe scrub clip.
+    if(hasScrub && !doScrub && !REDUCED){ const s=video.querySelector('source'); if(s)s.remove(); video.src='./images/justice-bg-mobile.mp4'; video.preload='auto'; }
+    const whenIdle=(fn)=>{ const go=()=>('requestIdleCallback' in window)?requestIdleCallback(fn,{timeout:2500}):setTimeout(fn,600);
+      if(document.readyState==='complete')go(); else addEventListener('load',go,{once:true}); };
+    if(hasScrub && doScrub && window.fetch && 'URL' in window && URL.createObjectURL) whenIdle(()=>{
       const s=video.querySelector('source');
       const url=(s&&s.src)||video.currentSrc||video.src;
       if(url) fetch(url).then(r=>r.ok?r.blob():Promise.reject(r.status)).then(b=>{
         const obj=URL.createObjectURL(b);
         if(s)s.remove();
         video.src=obj; video.load();
-      }).catch(()=>{/* keep the progressive <source> path */});
-    }
+      }).catch(()=>{ video.preload='auto'; video.load(); /* keep the progressive <source> path */});
+    });
 
     // Crossfade: the cityscape hero backdrop is the inverse of the justice-scene fade-in,
     // so the city fades out exactly as the video fades in (and back on the way up).
@@ -1319,13 +1331,15 @@ document.addEventListener('click',(e)=>{const h=e.target.closest('.exhibit-list-
     try{
       const {Renderer,Camera,Geometry,Program,Mesh} = await import('https://cdn.jsdelivr.net/npm/ogl@1.0.11/+esm');
       const hero=document.getElementById('hero');
-      const renderer=new Renderer({canvas,alpha:true,antialias:true,dpr:Math.min(window.devicePixelRatio||1,2)});
+      const SMALLGL=matchMedia('(max-width:900px)').matches;
+      // Soft round points need no MSAA; 1.5x DPR is visually identical for blurred particles.
+      const renderer=new Renderer({canvas,alpha:true,antialias:false,dpr:Math.min(window.devicePixelRatio||1,1.5)});
       const gl=renderer.gl; gl.clearColor(0,0,0,0);
       const camera=new Camera(gl,{fov:40}); camera.position.set(0,0,7);
       const resize=()=>{ renderer.setSize(hero.clientWidth,hero.clientHeight); camera.perspective({aspect:hero.clientWidth/hero.clientHeight}); };
       window.addEventListener('resize',resize); resize();
 
-      const count=2600;
+      const count=SMALLGL?1100:2600;
       const position=new Float32Array(count*3), random=new Float32Array(count*4);
       for(let i=0;i<count;i++){
         position[i*3]=Math.random()*2-1; position[i*3+1]=Math.random()*2-1; position[i*3+2]=Math.random();
@@ -1378,9 +1392,11 @@ document.addEventListener('click',(e)=>{const h=e.target.closest('.exhibit-list-
 
       let running=true;
       document.addEventListener('visibilitychange',()=>{ running=!document.hidden; });
+      let last=0; const minDt=SMALLGL?33:0;   // 30fps on phones, full rate on desktop
       const frame=(t)=>{
         requestAnimationFrame(frame);
         if(!running)return;
+        if(t-last<minDt)return; last=t;
         const r=hero.getBoundingClientRect();
         if(r.bottom<0||r.top>window.innerHeight)return;
         mx+=(tmx-mx)*0.05; my+=(tmy-my)*0.05;
