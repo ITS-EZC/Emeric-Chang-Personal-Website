@@ -32,7 +32,7 @@
   #bgCanvas{position:fixed;inset:0;z-index:0;pointer-events:none}
 
   nav{position:fixed;top:0;left:0;right:0;z-index:1000;display:flex;align-items:center;justify-content:space-between;padding:0 3rem;height:52px;background:var(--nav-bg);border-bottom:1px solid var(--border-subtle);backdrop-filter:blur(10px);transition:background 0.5s,border-color 0.5s}
-  nav .logo{font-family:var(--title);font-size:0.85rem;color:var(--gold);letter-spacing:0.18em;transition:color 0.5s}
+  nav .logo{font-family:var(--title);font-size:0.85rem;color:var(--gold);letter-spacing:0.18em;transition:color 0.5s}nav .logo{display:flex;align-items:center;line-height:0;cursor:default}nav .logo-mark{height:34px;width:auto;display:block;overflow:visible}nav .logo-mark text{font-family:var(--title)}
   nav .nav-center{display:flex;gap:2rem}nav .nav-center a{font-family:var(--mono);font-size:0.6875rem;color:var(--text-dim);text-decoration:none;letter-spacing:0.12em;text-transform:uppercase;transition:color 0.25s}nav .nav-center a:hover{color:var(--neon)}
   /* Names the radar axes where the in-chart SVG labels are dropped — mobile only */
   .radar-legend{display:none;flex-wrap:wrap;justify-content:center;gap:0.4rem 0.9rem;
@@ -281,7 +281,7 @@
   .plx-float.big-emoji.cyber-float .be-glyph{font-size:3.4rem;opacity:0.16;display:inline-block;filter:grayscale(0.3) drop-shadow(0 0 8px rgba(0,200,255,0.2))}
   .plx-float.big-emoji.law-float .be-glyph{font-family:var(--serif);font-size:3rem;color:rgba(107,76,30,0.28);opacity:1}
 
-  @media(max-width:768px){nav{padding:0 0 0 1.2rem}nav .nav-center{gap:1rem}.hero-grid{grid-template-columns:1fr;padding:0 1.5rem;gap:2rem}.hero-right{display:none}.about-grid{grid-template-columns:1fr}.section-inner{padding:5rem 1.3rem}.exhibit{grid-template-columns:1fr}.exhibit::before{display:none}.exhibit-date{text-align:left;margin-bottom:0.3rem}.fav-grid{grid-template-columns:1fr}.favorites-panel{padding:2rem 1.5rem}.theme-toggle{left:1rem}.radar-wrap{flex-direction:column;align-items:center}.plx-float{display:none}}
+  @media(max-width:768px){nav .logo-mark{height:28px}nav{padding:0 0 0 1.2rem}nav .nav-center{gap:1rem}.hero-grid{grid-template-columns:1fr;padding:0 1.5rem;gap:2rem}.hero-right{display:none}.about-grid{grid-template-columns:1fr}.section-inner{padding:5rem 1.3rem}.exhibit{grid-template-columns:1fr}.exhibit::before{display:none}.exhibit-date{text-align:left;margin-bottom:0.3rem}.fav-grid{grid-template-columns:1fr}.favorites-panel{padding:2rem 1.5rem}.theme-toggle{left:1rem}.radar-wrap{flex-direction:column;align-items:center}.plx-float{display:none}}
 
   /* ---- Mobile corrections (iOS Safari, ≤768px) ---------------------------- */
   /* body has overflow-x:hidden, so anything wider than the viewport is clipped
@@ -515,7 +515,7 @@
 <!-- FANCY: scroll-progress rail -->
 <div id="progressRail"><div class="pr-fill" id="prFill"></div><div class="pr-dot" id="prDot"></div></div>
 
-<nav><div class="logo">E.Z.C.</div><div class="nav-center"><a href="#about">About</a><a href="#experience">Experience</a><a href="#writing">Writing</a><a href="#skills">Skills</a><a href="#interests">Interests</a><a href="#contact">Contact</a></div></nav>
+<nav><div class="logo" title="Emeric Z. Chang"><svg class="logo-mark" viewBox="0 0 204 80" role="img" aria-label="E Z C" fill="none" stroke="currentColor"><path d="M34 10 H170 M82 10 H122 M82 64 H122" stroke-width="3.5"/><path d="M108.5 19.7 L119.5 28.3 M114 24 L120.5 15.8" stroke-width="3" stroke-linecap="round"/><path d="M112.4 22.8 L115.6 25.2 L84 62.5 Z M98 10 L102 2 L106 10 Z" fill="currentColor" stroke="none"/><circle cx="121.6" cy="13.6" r="2.6" fill="currentColor" stroke="none"/><path d="M34 10 L8 60 M34 10 L60 60" stroke-width="2"/><path d="M6 60 Q34 88 62 60 Z" fill="currentColor" stroke="none"/><text x="34" y="59" text-anchor="middle" font-family="Cinzel, serif" font-weight="900" font-size="32" fill="currentColor" stroke="none">E</text><path d="M170 10 L144 60 M170 10 L196 60" stroke-width="2"/><path d="M142 60 Q170 88 198 60 Z" fill="currentColor" stroke="none"/><text x="170" y="59" text-anchor="middle" font-family="Cinzel, serif" font-weight="900" font-size="32" fill="currentColor" stroke="none">C</text></svg></div><div class="nav-center"><a href="#about">About</a><a href="#experience">Experience</a><a href="#writing">Writing</a><a href="#skills">Skills</a><a href="#interests">Interests</a><a href="#contact">Contact</a></div></nav>
 <div class="nav-fade" aria-hidden="true"></div>
 
 <div class="side-nav"><a href="#hero"><span class="side-label">Home</span><span class="dot"></span></a><a href="#about"><span class="side-label">About</span><span class="dot"></span></a><a href="#experience"><span class="side-label">Experience</span><span class="dot"></span></a><a href="#writing"><span class="side-label">Writing</span><span class="dot"></span></a><a href="#skills"><span class="side-label">Skills</span><span class="dot"></span></a><a href="#interests"><span class="side-label">Interests</span><span class="dot"></span></a><a href="#contact"><span class="side-label">Contact</span><span class="dot"></span></a></div>
