@@ -47,7 +47,6 @@
   .theme-toggle{position:fixed;bottom:1.25rem;left:1.5rem;z-index:1001;display:flex;align-items:center;gap:0.5rem;background:none;border:none;padding:0}.theme-toggle-icon{font-size:0.75rem;opacity:0.5;transition:opacity 0.2s}.theme-toggle:hover .theme-toggle-icon{opacity:0.8}.theme-toggle-label{font-family:var(--mono);font-size:0.6875rem;color:var(--text-dim);letter-spacing:0.18em;text-transform:uppercase;transition:color 0.5s}.theme-toggle:hover .theme-toggle-label{color:var(--gold)}
 
   section{position:relative;z-index:1;overflow:hidden}.section-inner{max-width:880px;margin:0 auto;padding:7rem 2rem;position:relative;z-index:2}
-  .section-label{font-family:var(--mono);font-size:0.6875rem;color:var(--neon);letter-spacing:0.25em;text-transform:uppercase;margin-bottom:0.4rem;transition:color 0.5s}
   .section-title{font-family:var(--title);font-size:1.9rem;color:var(--gold);letter-spacing:0.05em;margin-bottom:2.5rem;position:relative;display:inline-block;transition:color 0.5s}.section-title::after{content:'';position:absolute;left:0;bottom:-8px;width:100%;height:1px;background:linear-gradient(90deg,var(--gold),transparent)}
 
   /* PARALLAX FLOATING ELEMENTS */
@@ -64,7 +63,7 @@
   .hero-bg-skyline{position:absolute;bottom:0;left:0;right:0;height:320px;z-index:0;opacity:0.12;transition:opacity 0.5s;will-change:transform}
   .hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;align-items:center;max-width:1100px;margin:0 auto;padding:0 3rem;gap:4rem;width:100%}
   .hero-left{will-change:transform}
-  .hero-location{font-family:var(--mono);font-size:0.6875rem;color:var(--text-dim);letter-spacing:0.25em;text-transform:uppercase;margin-bottom:1.5rem;display:flex;align-items:center;gap:0.8rem;transition:color 0.5s}.hero-location::before{content:'';width:32px;height:1px;background:var(--text-dim);transition:background 0.5s}
+  
   .hero-name{font-family:var(--title);font-size:clamp(2.6rem,5.5vw,4rem);color:var(--gold);letter-spacing:0.04em;line-height:1.1;text-shadow:0 0 60px rgba(201,168,76,0.25);margin-bottom:1rem;transition:color 0.5s,text-shadow 0.5s}
   .hero-sub{font-family:var(--serif);font-size:1.1rem;color:var(--text-dim);margin-bottom:0.3rem;transition:color 0.5s}.hero-sub a{color:var(--neon);text-decoration:none;transition:color 0.5s}
   .hero-sub-2{font-family:var(--mono);font-size:0.78rem;color:var(--text-dim);margin-bottom:1.5rem;letter-spacing:0.03em;transition:color 0.5s}
@@ -186,7 +185,7 @@
   .glitch{position:relative;display:inline-block}.glitch:hover::before,.glitch:hover::after{content:attr(data-text);position:absolute;top:0;left:0;font-family:inherit;font-size:inherit;font-weight:inherit;color:inherit}.glitch:hover::before{color:var(--neon);clip-path:polygon(0 30%,100% 30%,100% 50%,0 50%);transform:translateX(-2px);opacity:0.6;animation:ga 0.3s steps(1) infinite}.glitch:hover::after{color:var(--red);clip-path:polygon(0 60%,100% 60%,100% 75%,0 75%);transform:translateX(2px);opacity:0.6;animation:gb 0.25s steps(1) infinite}@keyframes ga{0%,100%{transform:translateX(-2px)}50%{transform:translateX(2px)}}@keyframes gb{0%,100%{transform:translateX(2px)}50%{transform:translateX(-1px)}}
 
   .boot-overlay{position:fixed;inset:0;z-index:99999;background:#000;display:none;align-items:center;justify-content:center;flex-direction:column;padding:3rem}.boot-overlay.active{display:flex}.boot-lines{font-family:var(--mono);font-size:0.75rem;color:#00c8ff;line-height:2;max-width:600px;width:100%}.boot-line{opacity:0;transform:translateX(-5px)}.boot-line.show{opacity:1;transform:translateX(0);transition:all 0.2s}.boot-overlay.law-boot .boot-lines{color:#6b4c1e}.gavel-text{font-family:var(--title);font-size:3rem;color:#6b4c1e;opacity:0;transform:scale(2) rotate(-8deg);text-align:center;letter-spacing:0.1em}.gavel-text.slam{opacity:1;transform:scale(1) rotate(0);transition:all 0.25s ease-out}
-  .hero-bg-skyline.glow-up g rect{animation:windowFlicker 0.15s steps(1) infinite alternate;opacity:0.8!important}@keyframes windowFlicker{0%{opacity:0.8}100%{opacity:0.3}}.hero-bg-skyline.glow-up{opacity:0.35!important}.skyline-extra-windows{display:none}.hero-bg-skyline.glow-up .skyline-extra-windows{display:block}
+  .skyline-extra-windows{display:none}
   .radar-ring{fill:none;stroke:#00c8ff;stroke-width:1;opacity:0}.radar-ring.ping{animation:radarRingPulse 0.8s ease-out forwards}@keyframes radarRingPulse{0%{r:0;opacity:0.8;stroke-width:2}100%{r:140;opacity:0;stroke-width:0.5}}
 
   .reveal{opacity:0}
@@ -194,13 +193,13 @@
   .cyber-enter .exhibit,.cyber-enter .writing-entry,.cyber-enter .stat-block,.cyber-enter .honors-block,.cyber-enter .exhibit-list,.cyber-enter .radar-wrap,.cyber-enter .currently-widget{animation:cyberChild 0.5s ease forwards;opacity:0}@keyframes cyberChild{0%{opacity:0;transform:translateX(-8px);filter:brightness(2) hue-rotate(40deg)}40%{opacity:0.7;filter:brightness(1.5)}100%{opacity:1;transform:translateX(0);filter:none}}
   .cyber-enter>:nth-child(3){animation-delay:0.1s}.cyber-enter>:nth-child(4){animation-delay:0.2s}.cyber-enter>:nth-child(5){animation-delay:0.3s}.cyber-enter>:nth-child(6){animation-delay:0.4s}.cyber-enter>:nth-child(7){animation-delay:0.5s}.cyber-enter>:nth-child(8){animation-delay:0.6s}.cyber-enter>:nth-child(9){animation-delay:0.7s}
   .cyber-enter .section-title{animation:cyberTitle 0.6s steps(1) forwards;opacity:0}@keyframes cyberTitle{0%{opacity:0}10%{opacity:1;color:var(--neon)}30%{color:var(--red)}50%{color:var(--gold)}100%{opacity:1;color:var(--gold)}}
-  .cyber-enter .section-label{animation:cyberLabel 0.4s steps(4) forwards;opacity:0}@keyframes cyberLabel{0%{opacity:0;letter-spacing:1em}100%{opacity:1;letter-spacing:0.25em}}
+  
   .cyber-enter .about-bio{animation:cyberChild 0.5s ease forwards;opacity:0;animation-delay:0.15s}
   .law-enter{animation:lawUnroll 0.8s ease-out forwards}@keyframes lawUnroll{0%{opacity:0;transform:translateY(30px) scaleY(0.92)}40%{opacity:1;transform:translateY(8px) scaleY(1.01)}100%{opacity:1;transform:translateY(0) scaleY(1)}}
   .law-enter .exhibit,.law-enter .writing-entry,.law-enter .stat-block,.law-enter .honors-block,.law-enter .exhibit-list,.law-enter .radar-wrap,.law-enter .currently-widget{animation:lawInk 0.6s ease forwards;opacity:0}@keyframes lawInk{0%{opacity:0;transform:translateY(12px);filter:blur(2px)}100%{opacity:1;transform:translateY(0);filter:blur(0)}}
   .law-enter>:nth-child(3){animation-delay:0.12s}.law-enter>:nth-child(4){animation-delay:0.22s}.law-enter>:nth-child(5){animation-delay:0.32s}.law-enter>:nth-child(6){animation-delay:0.42s}.law-enter>:nth-child(7){animation-delay:0.52s}.law-enter>:nth-child(8){animation-delay:0.62s}.law-enter>:nth-child(9){animation-delay:0.72s}
   .law-enter .section-title{animation:lawStamp 0.7s ease forwards;opacity:0}@keyframes lawStamp{0%{opacity:0;transform:scale(1.4) rotate(-2deg)}50%{opacity:1;transform:scale(0.98) rotate(0.5deg)}100%{opacity:1;transform:scale(1) rotate(0deg)}}
-  .law-enter .section-label{animation:lawLabel 0.5s ease forwards;opacity:0;animation-delay:0.05s}@keyframes lawLabel{0%{opacity:0;transform:translateX(-15px)}100%{opacity:1;transform:translateX(0)}}
+  
   .law-enter .about-bio{animation:lawInk 0.6s ease forwards;opacity:0;animation-delay:0.15s}
 
   /* ============ GUTTER DECOR — side-space enrichment ============ */
@@ -518,7 +517,6 @@
   <div class="hero-col right" id="heroColRight" aria-hidden="true"></div>
   <div class="hero-grid">
     <div class="hero-left" id="heroLeft">
-      <div class="hero-location">New York City</div>
       <h1 class="hero-name glitch" data-text="Emeric Z. Chang">Emeric Z. Chang</h1>
       <div class="hero-sub">Political Science & Computer Science @ <a href="https://www.columbia.edu" target="_blank">Columbia University</a></div>
       <div class="hero-sub-2">Constitutional Law, AI Governance, Legal Tech.</div>
@@ -544,7 +542,6 @@
   <div class="orbit-card" data-speed="0.13" data-phase="2.1" style="top:58%;left:3%"><div class="oc-val">7</div><div class="oc-lbl">Campus Orgs</div><div class="oc-stamp">EXHIBIT — 02</div></div>
   <div class="orbit-card" data-speed="-0.16" data-phase="4.2" style="top:80%;right:5%"><div class="oc-val">3</div><div class="oc-lbl">Languages</div><div class="oc-stamp">EXHIBIT — 03</div></div>
   <div class="section-inner">
-    <div class="section-label">// Article I</div>
     <h2 class="section-title">About</h2>
     <div class="about-grid">
       <div class="about-bio">
@@ -570,7 +567,6 @@
   <div aria-hidden="true" class="plx-float law-float" data-plx-speed="-0.09" style="top:65%;left:3%">EXHIBIT A<br>Filed this day…</div>
   <div class="section-inner">
     <div class="tl-rail" id="tlRail"></div>
-    <div class="section-label">// Article II</div>
     <h2 class="section-title">Experience</h2>
     <div class="exhibit"><div class="exhibit-date"><span class="d-to">Incoming</span> <span class="d-to">Fall 2026</span></div><div class="exhibit-body"><div class="exhibit-label">Tech Policy</div><div class="exhibit-title">Tech Policy Intern — Manhattan Institute</div><div class="exhibit-org">Manhattan Institute for Policy Research · New York, NY</div></div></div>
     <div class="exhibit"><div class="exhibit-date"><span class="d-from">June 2026</span> <span class="d-to">Present</span></div><div class="exhibit-body"><div class="exhibit-label">Federal Law</div><div class="exhibit-title">Legal Intern — U.S. Attorney's Office, D.C.</div><div class="exhibit-org">United States Department of Justice · Special Proceedings Division</div><button class="exhibit-toggle" aria-expanded="false" aria-controls="expDrawer1" data-cursor="decrypt"><span class="et-c"><span class="et-caret">&gt;</span> ./decrypt --case-01<span class="et-cur"></span></span><span class="et-l"><span class="et-seal"></span><span class="etc-shut">Open</span><span class="etc-open">Seal</span> Exhibit A</span><span class="et-lead"></span><span class="et-count"><span class="etc-shut"><span class="et-c">[3 ENCRYPTED]</span><span class="et-l">3 items under seal</span></span><span class="etc-open"><span class="et-c">[DECRYPTED]</span><span class="et-l">unsealed</span></span></span></button><div class="exhibit-drawer" id="expDrawer1" role="region" aria-label="Responsibilities"><div class="exhibit-desc"><ul><li>Assisted AUSAs in 6 IRAA, CR, and IAC cases in Superior and District Court, drafting comprehensive legal memoranda based on analysis of prior motions, transcripts, and indictments</li><li>Researched complex federal statutory and constitutional issues — <em>Strickland v. Washington</em> (1984), <em>Missouri v. Frye</em> (2012) — synthesizing case law for use in post-conviction litigation</li><li>Reviewed 100+ trial transcripts, pre-sentencing reports, re-entry plans, and letters from victims to determine case strategy and legal arguments</li></ul></div></div></div></div>
@@ -595,7 +591,6 @@
   <div aria-hidden="true" class="plx-float wq cyber-float" data-plx-speed="-0.16" style="top:86%;right:4%">&gt; technology, <span class="redact">identity</span>, and <span class="redact">power</span></div>
   <div aria-hidden="true" class="plx-float wq law-float" data-plx-speed="-0.16" style="top:84%;right:3.5%"><span class="wq-mark">“</span>technology, identity, and power.<span class="wq-mark">”</span></div>
   <div class="section-inner">
-    <div class="section-label">// Article III</div>
     <h2 class="section-title">Writing & Research</h2>
     <div class="writing-entry"><div class="writing-meta"><span class="writing-tag">Journalism</span></div><div class="writing-title"><a href="#">Columbia Sundial — Published Articles</a></div><div class="writing-desc">Reported features and cultural criticism for Columbia's Sundial covering institutions, ideas, and the people behind them.</div><a href="https://substack.com/@emericchang" class="writing-link">Read on Sundial →</a></div>
     <div class="writing-entry"><div class="writing-meta"><span class="writing-tag tag-policy">Policy</span></div><div class="writing-title"><a href="#">Policy Briefs</a></div><div class="writing-desc">Research and policy writing at the intersection of AI and governance, including proposals on classroom AI policies and federal incentives for open-source AI development.</div><a href="https://drive.google.com/drive/folders/1PeRFOPodxgXM1qd7XIlGGAV2tVg2AiWi?usp=drive_link" class="writing-link">View on Google Drive →</a></div>
@@ -630,7 +625,6 @@
   <div aria-hidden="true" class="skill-kw left" data-at="0.45" style="top:54%;left:3%"><span class="kw-dot"></span><span class="kw-line"></span><span>Research</span></div>
   <div aria-hidden="true" class="skill-kw left" data-at="0.65" style="top:70%;left:4.5%"><span class="kw-dot"></span><span class="kw-line"></span><span>Mandarin</span></div>
   <div class="section-inner">
-    <div class="section-label">// Article IV</div>
     <h2 class="section-title">Skills & Tools</h2>
     <div class="skills-container">
       <div class="skills-radar"><div class="radar-wrap">
@@ -674,7 +668,6 @@
   <div aria-hidden="true" class="plx-float big-emoji cyber-float" data-plx-speed="0.09" style="top:82%;right:4.5%"><span class="be-glyph">⚖</span></div>
   <div aria-hidden="true" class="plx-float big-emoji law-float" data-plx-speed="0.09" style="top:82%;right:5%"><span class="be-glyph">‡</span></div>
   <div class="section-inner">
-    <div class="section-label">// Article V</div>
     <h2 class="section-title">Interests & Hobbies</h2>
     <div class="interest-grid">
       <div class="interest-card"><div class="interest-name">Olympic Archery</div><div class="interest-note">Paris Olympic Trials, USA Archery Level 2 Coach, and a decade of precision at the line.</div></div>
@@ -690,7 +683,6 @@
 <!-- CONTACT -->
 <section id="contact">
   <div class="section-inner">
-    <div class="section-label">// Article VI</div>
     <h2 class="section-title">Contact</h2>
     <p style="color:var(--text);max-width:480px;margin:0 auto 1rem;font-style:italic;">Open to conversation, collaboration, and correspondence.</p>
     <div class="contact-links">
@@ -916,12 +908,6 @@ else{const cl=['> CHANG_OS v2.029 ... LOADING','> Initializing justice protocols
 
 // Same sequence on entry / refresh (the head script sets .booting unless reduced-motion)
 if(document.documentElement.classList.contains('booting')){triggerBoot();setTimeout(endBoot,8000)}
-
-// 2. TICKER ARROW
-
-// 3. NYC SKYLINE GLOW
-const nycLabel=document.querySelector('.hero-location');let nycTimer=null;
-nycLabel.addEventListener('mouseenter',()=>{nycTimer=setTimeout(()=>{skyline.classList.add('glow-up');setTimeout(()=>skyline.classList.remove('glow-up'),2500)},3000)});nycLabel.addEventListener('mouseleave',()=>{clearTimeout(nycTimer)});
 
 // 4. CURRENTLY ANIMATIONS
 document.querySelectorAll('.currently-item').forEach((item,idx)=>{item.addEventListener('click',()=>{if(item.querySelector('.currently-anim'))return;const w=document.createElement('div');w.className='currently-anim';if(idx===0)w.innerHTML='<div class="page-flip"></div>';else if(idx===1)w.innerHTML='<div class="tv-static"></div>';else w.innerHTML='<div class="vinyl-spin"></div>';item.appendChild(w);setTimeout(()=>w.remove(),1300)})});
