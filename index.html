@@ -466,6 +466,12 @@
   body.theme-law :focus-visible{outline-color:var(--gold)}
   .skip-link{position:fixed;left:1rem;top:-60px;z-index:100000;padding:0.6rem 1rem;background:var(--bg);color:var(--text);border:1px solid var(--neon);font-family:var(--mono);font-size:0.75rem;text-decoration:none}
   .skip-link:focus{top:0.75rem}
+
+  .stat-block .value.campus-list{font-size:0.82rem;line-height:1.7}
+  /* Desktop reading sizes: paragraphs and small labels only. Headings, spacing
+     and layout keep their sizes, so this enlarges the text you read without
+     zooming the page. Decorative streams/HUD text are left alone. */
+  @media(min-width:1024px){body{font-size:1.281rem}.hero-sub{font-size:1.35rem}nav .nav-center a{font-size:0.9375rem}.radar-legend{font-size:0.9375rem}.side-nav .side-label{font-size:0.9375rem}.theme-toggle-label{font-size:0.9375rem}.hero-sub-2{font-size:1.026rem}.hero-pill{font-size:0.9375rem}.hero-link{font-size:0.9495rem}.hero-link-sep{font-size:0.9495rem}.portrait-bar{font-size:0.9375rem}.stat-block .label{font-size:0.9375rem}.stat-block .value{font-size:1.219rem}.stat-block .sub{font-size:1.094rem}.currently-header{font-size:0.9375rem}.currently-label{font-size:0.9375rem}.currently-value{font-size:1.177rem}.currently-sub{font-size:0.9375rem}.exhibit-date{font-size:0.9375rem}.exhibit-label{font-size:0.9375rem}.exhibit-title{font-size:1.219rem}.exhibit-org{font-size:0.9976rem}.exhibit-desc{font-size:1.119rem}.award{font-size:0.9976rem}.honors-title{font-size:1.177rem}.exhibit-toggle{font-size:0.9375rem}.et-count{font-size:0.9375rem}body.theme-law .et-count{font-size:0.9375rem}.writing-tag{font-size:0.9375rem}.writing-desc{font-size:1.026rem}.writing-link{font-size:0.9375rem}.writing-cta-text{font-size:0.9375rem}.radar-sidebar-title{font-size:0.9375rem}.radar-sidebar-item{font-size:0.9976rem}.exhibit-list-title{font-size:1.046rem}.exhibit-list-no{font-size:0.9375rem}.exhibit-row-name{font-size:1.177rem}.interest-name{font-size:1.094rem}.interest-note{font-size:1.075rem}.contact-link{font-size:0.9495rem}footer{font-size:0.9375rem}.favorites-close{font-size:0.9976rem}.favorites-header-label{font-size:0.9375rem}.favorites-subtext{font-size:1.177rem}.fav-cat-label{font-size:0.9375rem}.fav-item{font-size:1.177rem}.fav-item .fav-note{font-size:0.9375rem}.skip-link{font-size:0.9976rem}.stat-block .value.campus-list{font-size:0.98rem}}
 </style>
 <script>try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('booting');}catch(e){}</script>
 </head>
@@ -552,7 +558,7 @@
       <div>
         <div class="stat-block"><div class="label">Institution</div><div class="value">Columbia University</div><div class="sub">Columbia College — GPA: 4.00, Dean's List</div></div>
         <div class="stat-block"><div class="label">Degrees</div><div class="value">Political Science &amp; Computer Science</div></div>
-        <div class="stat-block"><div class="label">Campus Involvement</div><div class="value" style="font-size:0.82rem;line-height:1.7;">Policy Institute (Tech Center Director) · AI Alignment Club (Policy Fellow) · Sundial (Staff Editor) · Undergraduate Law Review (Print Editor) · Pre-Law Society · Archery Club (Co-President) · Chinese Student Club (Executive Committee)</div></div>
+        <div class="stat-block"><div class="label">Campus Involvement</div><div class="value campus-list">Policy Institute (Tech Center Director) · AI Alignment Club (Policy Fellow) · Sundial (Staff Editor) · Undergraduate Law Review (Print Editor) · Pre-Law Society · Archery Club (Co-President) · Chinese Student Club (Executive Committee)</div></div>
       </div>
     </div>
     <div class="currently-widget"><div class="currently-header">⏱ Currently</div><div class="currently-grid"><div class="currently-item"><div class="currently-label">📖 Reading</div><div class="currently-value">The Master and Margarita</div><div class="currently-sub">Mikhail Bulgakov</div></div><div class="currently-item"><div class="currently-label">📺 Watching</div><div class="currently-value">Beef S2</div><div class="currently-sub">Dark Comedy</div></div><div class="currently-item"><div class="currently-label">🎧 Listening</div><div class="currently-value">Sublime</div><div class="currently-sub">Slenderbodies</div></div></div></div>
