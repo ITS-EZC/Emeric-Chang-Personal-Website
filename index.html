@@ -355,10 +355,6 @@
   .lenis.lenis-stopped{overflow:hidden}
 
   /* WEBGL PARTICLE TUNNEL — hero centerpiece */
-  #glCanvas{position:absolute;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity 1.2s ease;mix-blend-mode:screen}
-  #glCanvas.ready{opacity:1}
-  body.theme-law #glCanvas{mix-blend-mode:multiply;opacity:0}
-  body.theme-law #glCanvas.ready{opacity:0.85}
 
   /* CUSTOM ANIMATED CURSOR (fine-pointer only; mounted by JS) */
   html.fx-cursor-on,html.fx-cursor-on *{cursor:none!important}
@@ -391,22 +387,10 @@
   @media(max-width:1180px){.hud-panel{display:none}}
 
   /* SCROLL-PROGRESS RAIL (left edge, E⁰ style) */
-  #progressRail{position:fixed;left:30px;top:72px;bottom:50px;width:1px;z-index:905;background:var(--border-subtle);pointer-events:none}
-  .pr-fill{position:absolute;left:0;top:0;width:1px;height:0;background:linear-gradient(to bottom,var(--neon),var(--gold));opacity:0.75}
-  .pr-tick{position:absolute;left:50%;top:0;transform:translate(-50%,-50%);width:6px;height:6px;border-radius:50%;border:1px solid var(--gold-dim);background:var(--bg);transition:all .35s;pointer-events:auto;cursor:inherit}
-  .pr-tick .pr-label{position:absolute;left:13px;top:50%;transform:translateY(-50%);font-family:var(--mono);font-size:0.6875rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--text-dim);white-space:nowrap;opacity:0;transition:opacity .3s}
-  .pr-tick:hover .pr-label,.pr-tick.active .pr-label{opacity:1}
-  .pr-tick.active{background:var(--neon);border-color:var(--neon);box-shadow:0 0 10px var(--neon);transform:translate(-50%,-50%) scale(1.3)}
-  .pr-tick.active .pr-label{color:var(--neon)}
-  body.theme-law .pr-tick.active{background:var(--gold);border-color:var(--gold);box-shadow:0 0 8px var(--gold-glow)}
-  body.theme-law .pr-tick.active .pr-label{color:var(--gold)}
-  .pr-dot{position:absolute;left:50%;top:0;transform:translate(-50%,-50%);width:8px;height:8px;border-radius:50%;background:var(--neon);box-shadow:0 0 12px var(--neon);opacity:0.9;pointer-events:none}
-  body.theme-law .pr-dot{background:var(--gold);box-shadow:0 0 10px var(--gold-glow)}
   /* the fancy rail supersedes the old right-side dot nav on desktop */
   @media(min-width:769px){.side-nav{display:none}}
-  @media(max-width:1180px){#progressRail{display:none}}
 
-  @media(prefers-reduced-motion:reduce){.hud-title .hud-blip{animation:none}#glCanvas{display:none}}
+  @media(prefers-reduced-motion:reduce){.hud-title .hud-blip{animation:none}}
 
   /* ===== SCROLL-SCRUBBED CINEMATIC BACKGROUND ("Circuit Lady Justice") ===== */
   /* fixed layer above the matrix canvas, below section content; fades in over content */
@@ -513,7 +497,6 @@
 
 <!-- FANCY: floating HUD panels -->
 <!-- FANCY: scroll-progress rail -->
-<div id="progressRail"><div class="pr-fill" id="prFill"></div><div class="pr-dot" id="prDot"></div></div>
 
 <nav><div class="logo" title="Emeric Z. Chang"><svg class="logo-mark" viewBox="0 0 204 80" role="img" aria-label="E Z C" fill="none" stroke="currentColor"><path d="M34 10 H170 M82 10 H122 M82 64 H122" stroke-width="3.5"/><path d="M108.5 19.7 L119.5 28.3 M114 24 L120.5 15.8" stroke-width="3" stroke-linecap="round"/><path d="M112.4 22.8 L115.6 25.2 L84 62.5 Z M98 10 L102 2 L106 10 Z" fill="currentColor" stroke="none"/><circle cx="121.6" cy="13.6" r="2.6" fill="currentColor" stroke="none"/><path d="M34 10 L8 60 M34 10 L60 60" stroke-width="2"/><path d="M6 60 Q34 88 62 60 Z" fill="currentColor" stroke="none"/><text x="34" y="59" text-anchor="middle" font-family="Cinzel, serif" font-weight="900" font-size="32" fill="currentColor" stroke="none">E</text><path d="M170 10 L144 60 M170 10 L196 60" stroke-width="2"/><path d="M142 60 Q170 88 198 60 Z" fill="currentColor" stroke="none"/><text x="170" y="59" text-anchor="middle" font-family="Cinzel, serif" font-weight="900" font-size="32" fill="currentColor" stroke="none">C</text></svg></div><div class="nav-center"><a href="#about">About</a><a href="#experience">Experience</a><a href="#writing">Writing</a><a href="#skills">Skills</a><a href="#interests">Interests</a><a href="#contact">Contact</a></div></nav>
 <div class="nav-fade" aria-hidden="true"></div>
@@ -528,7 +511,6 @@
 
 <main id="main">
 <section id="hero">
-  <canvas id="glCanvas"></canvas>
   <svg class="hero-bg-skyline" id="skyline" viewBox="0 0 1440 320" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
     <defs><linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#00c8ff" stop-opacity="0.3"/><stop offset="100%" stop-color="#00c8ff" stop-opacity="0"/></linearGradient></defs>
     <path fill="url(#skyG)" d="M0,320 L0,260 30,260 30,220 45,220 45,180 55,180 55,220 70,220 70,195 80,195 80,160 95,160 95,195 110,195 110,240 140,240 140,200 155,200 155,120 170,120 170,95 182,95 182,120 195,120 195,200 210,200 210,170 230,170 230,130 242,130 242,80 255,80 255,130 268,130 268,170 290,170 290,210 320,210 320,180 340,180 340,140 350,140 350,100 365,100 365,60 375,60 375,40 385,40 385,60 395,60 395,100 410,100 410,140 425,140 425,180 450,180 450,230 480,230 480,195 500,195 500,165 515,165 515,110 525,110 525,75 535,75 535,55 545,55 545,75 555,75 555,110 570,110 570,165 590,165 590,200 620,200 620,235 660,235 660,210 680,210 680,175 695,175 695,145 710,145 710,115 720,115 720,85 730,85 730,65 740,65 740,85 750,85 750,115 765,115 765,145 780,145 780,175 800,175 800,220 840,220 840,250 880,250 880,220 900,220 900,185 920,185 920,150 935,150 935,120 945,120 945,90 955,90 955,70 965,70 965,50 975,50 975,70 985,70 985,90 995,90 995,120 1010,120 1010,150 1030,150 1030,185 1060,185 1060,220 1100,220 1100,250 1130,250 1130,220 1150,220 1150,185 1170,185 1170,150 1185,150 1185,110 1195,110 1195,80 1210,80 1210,110 1225,110 1225,150 1245,150 1245,185 1270,185 1270,225 1310,225 1310,255 1350,255 1350,230 1380,230 1380,260 1440,260 L1440,320 Z"/>
@@ -1208,20 +1190,10 @@ document.addEventListener('click',(e)=>{const h=e.target.closest('.exhibit-list-
   setTimeout(()=>document.querySelectorAll('.hud-panel').forEach((p,i)=>setTimeout(()=>p.classList.add('show'),i*160)),600);
 
   // ---------- SCROLL-PROGRESS RAIL ----------
-  const rail=document.getElementById('progressRail'), prFill=document.getElementById('prFill'), prDot=document.getElementById('prDot');
   const hudSection=document.getElementById('hudSection'), hudProgress=document.getElementById('hudProgress');
   const secIds=['hero','about','experience','writing','skills','interests','contact'];
-  const secLabels={hero:'Home',about:'About',experience:'Experience',writing:'Writing',skills:'Skills',interests:'Interests',contact:'Contact'};
-  const ticks=[];
-  if(rail){ secIds.forEach((id,i)=>{
-    const t=document.createElement('a'); t.href='#'+id; t.className='pr-tick'; t.dataset.id=id;
-    t.style.top=((i/(secIds.length-1))*100)+'%';
-    t.innerHTML='<span class="pr-label">'+secLabels[id]+'</span>';
-    rail.appendChild(t); ticks.push(t);
-  }); }
   let activeId='';
   function setActive(id){ if(!id||id===activeId)return; activeId=id;
-    ticks.forEach(t=>t.classList.toggle('active',t.dataset.id===id));
     if(hudSection)hudSection.textContent=id;
   }
   if(hasST){ secIds.forEach(id=>{ const el=document.getElementById(id); if(!el)return;
@@ -1231,8 +1203,6 @@ document.addEventListener('click',(e)=>{const h=e.target.closest('.exhibit-list-
     const st=window.scrollY||document.documentElement.scrollTop||0;
     const max=(document.documentElement.scrollHeight-window.innerHeight)||1;
     const p=Math.min(Math.max(st/max,0),1);
-    if(prFill)prFill.style.height=(p*100)+'%';
-    if(prDot)prDot.style.top=(p*100)+'%';
     if(hudProgress)hudProgress.textContent=Math.round(p*100)+'%';
     if(!hasST){ let cur='hero'; for(const id of secIds){ const el=document.getElementById(id); if(el&&el.getBoundingClientRect().top<=window.innerHeight*0.5)cur=id; } setActive(cur); }
   }
@@ -1245,7 +1215,6 @@ document.addEventListener('click',(e)=>{const h=e.target.closest('.exhibit-list-
   const themeBtn=document.getElementById('themeToggle'), hudMode=document.getElementById('hudMode');
   function syncTheme(){ const law=document.body.classList.contains('theme-law');
     if(hudMode)hudMode.textContent=law?'law':'cyber';
-    if(window.__setGLTheme)window.__setGLTheme(law);
   }
   if(themeBtn)themeBtn.addEventListener('click',()=>setTimeout(syncTheme,0));
   setTimeout(syncTheme,60);
@@ -1323,91 +1292,5 @@ document.addEventListener('click',(e)=>{const h=e.target.closest('.exhibit-list-
 })();
 </script>
 
-<!-- FANCY LAYER: WebGL particle tunnel (OGL) -->
-<script type="module">
-  const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const canvas = document.getElementById('glCanvas');
-  if(canvas && !REDUCED){
-    try{
-      const {Renderer,Camera,Geometry,Program,Mesh} = await import('https://cdn.jsdelivr.net/npm/ogl@1.0.11/+esm');
-      const hero=document.getElementById('hero');
-      const SMALLGL=matchMedia('(max-width:900px)').matches;
-      // Soft round points need no MSAA; 1.5x DPR is visually identical for blurred particles.
-      const renderer=new Renderer({canvas,alpha:true,antialias:false,dpr:Math.min(window.devicePixelRatio||1,1.5)});
-      const gl=renderer.gl; gl.clearColor(0,0,0,0);
-      const camera=new Camera(gl,{fov:40}); camera.position.set(0,0,7);
-      const resize=()=>{ renderer.setSize(hero.clientWidth,hero.clientHeight); camera.perspective({aspect:hero.clientWidth/hero.clientHeight}); };
-      window.addEventListener('resize',resize); resize();
-
-      const count=SMALLGL?1100:2600;
-      const position=new Float32Array(count*3), random=new Float32Array(count*4);
-      for(let i=0;i<count;i++){
-        position[i*3]=Math.random()*2-1; position[i*3+1]=Math.random()*2-1; position[i*3+2]=Math.random();
-        random[i*4]=Math.random(); random[i*4+1]=Math.random(); random[i*4+2]=Math.random(); random[i*4+3]=Math.random();
-      }
-      const geometry=new Geometry(gl,{position:{size:3,data:position},random:{size:4,data:random}});
-      const program=new Program(gl,{
-        vertex:`
-          attribute vec3 position; attribute vec4 random;
-          uniform mat4 modelViewMatrix; uniform mat4 projectionMatrix;
-          uniform float uTime; uniform vec2 uMouse;
-          varying float vFade; varying float vR;
-          void main(){
-            float span=26.0;
-            float sp=1.4+random.w*1.8;
-            float z=mod(position.z*span + uTime*sp, span) - span + 3.0;
-            vec3 pos=vec3(position.x*7.0, position.y*7.0, z);
-            pos.x += uMouse.x*1.6*random.x;
-            pos.y += uMouse.y*1.6*random.y;
-            vec4 mv=modelViewMatrix*vec4(pos,1.0);
-            gl_Position=projectionMatrix*mv;
-            float dist=-mv.z;
-            gl_PointSize=(random.z*2.2+0.6)*(90.0/max(dist,0.1));
-            vFade=smoothstep(26.0,3.0,dist)*(0.35+random.z*0.65);
-            vR=random.z;
-          }`,
-        fragment:`
-          precision highp float;
-          uniform vec3 uColor; uniform vec3 uColor2;
-          varying float vFade; varying float vR;
-          void main(){
-            vec2 uv=gl_PointCoord-0.5;
-            float a=smoothstep(0.5,0.0,length(uv));
-            gl_FragColor=vec4(mix(uColor,uColor2,vR), a*vFade);
-          }`,
-        uniforms:{ uTime:{value:0}, uMouse:{value:[0,0]}, uColor:{value:[0.0,0.78,1.0]}, uColor2:{value:[0.55,0.8,1.0]} },
-        transparent:true, depthTest:false, depthWrite:false
-      });
-      program.setBlendFunc(gl.SRC_ALPHA, gl.ONE);
-      const mesh=new Mesh(gl,{mode:gl.POINTS, geometry, program});
-
-      let tmx=0,tmy=0,mx=0,my=0;
-      window.addEventListener('pointermove',(e)=>{ tmx=(e.clientX/window.innerWidth)*2-1; tmy=-((e.clientY/window.innerHeight)*2-1); });
-
-      window.__setGLTheme=(law)=>{
-        if(law){ program.uniforms.uColor.value=[0.42,0.30,0.12]; program.uniforms.uColor2.value=[0.64,0.52,0.28]; }
-        else   { program.uniforms.uColor.value=[0.0,0.78,1.0];  program.uniforms.uColor2.value=[0.55,0.8,1.0]; }
-      };
-      if(document.body.classList.contains('theme-law')) window.__setGLTheme(true);
-
-      let running=true;
-      document.addEventListener('visibilitychange',()=>{ running=!document.hidden; });
-      let last=0; const minDt=SMALLGL?33:0;   // 30fps on phones, full rate on desktop
-      const frame=(t)=>{
-        requestAnimationFrame(frame);
-        if(!running)return;
-        if(t-last<minDt)return; last=t;
-        const r=hero.getBoundingClientRect();
-        if(r.bottom<0||r.top>window.innerHeight)return;
-        mx+=(tmx-mx)*0.05; my+=(tmy-my)*0.05;
-        program.uniforms.uTime.value=t*0.0006;
-        program.uniforms.uMouse.value[0]=mx; program.uniforms.uMouse.value[1]=my;
-        renderer.render({scene:mesh,camera});
-      };
-      requestAnimationFrame(frame);
-      canvas.classList.add('ready');
-    }catch(err){ console.warn('[fancy] WebGL hero unavailable — 2D fallback in effect:',err); }
-  }
-</script>
 </body>
 </html>
